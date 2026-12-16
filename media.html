@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media | Pronvia Healthcare Pvt. Ltd.</title>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for crisp corporate typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        misaeBlue: '#0B4F6C',
+                        misaeDarkBlue: '#083D56',
+                        misaeTeal: '#0D9488',
+                        misaeCyan: '#14B8A6',
+                        misaeSky: '#1D5BB3',
+                        misaeFooter: '#0A3668',
+                        misaeAmber: '#F97316',
+                        misaeAmberLight: '#FB923C',
+                        misaeIce: '#F4F9F9',
+                    },
+                    boxShadow: {
+                        mediaCard: '0 14px 34px -10px rgba(11, 79, 108, 0.14)',
+                        mediaCardHover: '0 22px 48px -12px rgba(249, 115, 22, 0.24)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #F4F9F9;
+            color: #0f172a;
+        }
+
+        /* Cool Silver-Gray Surface Matching image_3b7b8d.jpg */
+        .media-hero-surface {
+            background: linear-gradient(105deg, #d7dce2 0%, #dee2e7 46%, #e7eaee 100%);
+        }
+
+        /* Gentle Floating Animations for Glossy 3D Media Pills & Discs */
+        @keyframes pillFloatA {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(var(--r, 0deg));
+            }
+
+            50% {
+                transform: translateY(-7px) rotate(calc(var(--r, 0deg) + 2deg));
+            }
+        }
+
+        @keyframes pillFloatB {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(var(--r, 0deg));
+            }
+
+            50% {
+                transform: translateY(6px) rotate(calc(var(--r, 0deg) - 2deg));
+            }
+        }
+
+        .pill-float-a {
+            animation: pillFloatA 5.2s ease-in-out infinite;
+        }
+
+        .pill-float-b {
+            animation: pillFloatB 6.1s ease-in-out infinite;
+        }
+
+        /* Glossy 3D Depth Shadow for Pills & Tablets */
+        .glossy-3d {
+            filter: drop-shadow(0 12px 14px rgba(15, 23, 42, 0.16)) drop-shadow(0 3px 5px rgba(15, 23, 42, 0.12));
+        }
+
+        /* Media Card Hover Lift */
+        .media-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+        }
+
+        .media-card:hover {
+            transform: translateY(-6px);
+            border-color: #F97316;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F4F9F9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0B4F6C;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F97316;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-misaeAmber selection:text-white">
+
+    <!-- ==================== 1. GLASSMORPHISM FLOATING TOP HEADER / NAVBAR ==================== -->
+    <header id="navbar"
+        class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-teal-100/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo (Uses logo.png if available, with seamless inline SVG fallback) -->
+                <a href="index.html" class="flex items-center group focus:outline-none"
+                    aria-label="Pronvia Healthcare Home">
+                    <img src="logo.png" alt="Pronvia Healthcare PVT. LTD. logo"
+                        class="h-12 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-[1.02]" />
+                </a>
+
+                <!-- Desktop Navigation Links ("Media" active pill) -->
+                <nav class="hidden lg:flex items-center space-x-2" aria-label="Primary Navigation">
+                    <a href="index.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Home
+                    </a>
+                    <a href="aboutus.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        About us
+                    </a>
+                    <a href="products.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Product
+                    </a>
+                    <a href="therapy.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Therapy
+                    </a>
+                    <a href="media.html"
+                        class="nav-link active px-4 py-2 rounded-full text-sm font-semibold text-misaeBlue bg-teal-50/90 border border-teal-200/70 transition-all">
+                        Media
+                    </a>
+                    <a href="contact.html"
+                        class="ml-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-misaeBlue to-misaeTeal hover:from-misaeAmber hover:to-misaeAmberLight shadow-sm hover:shadow-md transition-all">
+                        Get in Touch
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button"
+                    class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-misaeBlue hover:bg-teal-50 focus:outline-none transition"
+                    aria-expanded="false" aria-label="Open navigation menu">
+                    <svg id="hamburger-icon" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" stroke-width="2.2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-teal-100 shadow-xl">
+            <div class="px-4 pt-3 pb-6 space-y-1.5">
+                <a href="index.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">Home</a>
+                <a href="aboutus.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">About
+                    us</a>
+                <a href="products.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">Product</a>
+                <a href="therapy.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">Therapy</a>
+                <a href="media.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-misaeBlue bg-teal-50 border-l-4 border-misaeAmber">Media</a>
+                <a href="contact.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-misaeBlue to-misaeTeal">Get
+                    in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. MEDIA HERO BANNER (EXACT MATCH TO image_3b7b8d.jpg) ==================== -->
+    <section id="media-hero"
+        class="relative w-full min-h-[250px] sm:min-h-[295px] lg:min-h-[325px] media-hero-surface overflow-hidden flex items-center select-none border-b border-slate-300/60">
+
+        <!-- Center-Right Scattered 3D Glossy Pill & Circular Media Icons (Matching Uploaded Image) -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <svg class="w-full h-full object-cover" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMid slice"
+                xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Soft Studio Lighting Gradients -->
+                    <radialGradient id="whitePillGrad" cx="35%" cy="25%" r="75%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="70%" stop-color="#f1f5f9" />
+                        <stop offset="100%" stop-color="#cbd5e1" />
+                    </radialGradient>
+                    <linearGradient id="instaGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f59e0b" />
+                        <stop offset="45%" stop-color="#ec4899" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                    <linearGradient id="waGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4ade80" />
+                        <stop offset="100%" stop-color="#16a34a" />
+                    </linearGradient>
+                    <linearGradient id="twitchGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#a855f7" />
+                        <stop offset="100%" stop-color="#6d28d9" />
+                    </linearGradient>
+                    <linearGradient id="ytRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ef4444" />
+                        <stop offset="100%" stop-color="#b91c1c" />
+                    </linearGradient>
+                    <linearGradient id="skyBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="100%" stop-color="#0284c7" />
+                    </linearGradient>
+                    <linearGradient id="fbBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#3b82f6" />
+                        <stop offset="100%" stop-color="#1d4ed8" />
+                    </linearGradient>
+                    <linearGradient id="viberPurpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#9333ea" />
+                        <stop offset="100%" stop-color="#581c87" />
+                    </linearGradient>
+                    <linearGradient id="snapYellowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fef08a" />
+                        <stop offset="100%" stop-color="#eab308" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Background Out-of-Focus Capsules (Left-Center Transition) -->
+                <g opacity="0.55" class="glossy-3d">
+                    <rect x="440" y="-18" width="66" height="125" rx="33" transform="rotate(-12 473 44)"
+                        fill="url(#whitePillGrad)" />
+                    <rect x="440" y="-18" width="66" height="62" rx="31" transform="rotate(-12 473 44)" fill="#93c5fd"
+                        opacity="0.6" />
+                    <circle cx="545" cy="36" r="24" fill="url(#skyBlueGrad)" opacity="0.7" />
+                    <path d="M538 33c4-4 10-4 14 0" stroke="#ffffff" stroke-width="2.5" fill="none"
+                        stroke-linecap="round" />
+                    <rect x="475" y="195" width="76" height="150" rx="38" transform="rotate(-18 513 270)"
+                        fill="url(#whitePillGrad)" />
+                </g>
+
+                <!-- 1. Top Twitch Split Pill -->
+                <g class="pill-float-a glossy-3d" style="--r: -10deg;" transform="translate(815, 22)">
+                    <rect x="0" y="0" width="114" height="68" rx="34" fill="url(#twitchGrad)" />
+                    <line x1="57" y1="2" x2="57" y2="66" stroke="#4c1d95" stroke-width="2.5" />
+                    <!-- Left Twitch Emblem -->
+                    <path d="M22 17h18v15l-5 5h-5l-3 3v-3h-5V17z" fill="#ffffff" />
+                    <rect x="27" y="22" width="2.5" height="7" fill="#7e22ce" />
+                    <rect x="33" y="22" width="2.5" height="7" fill="#7e22ce" />
+                    <!-- Right Twitch Emblem -->
+                    <path d="M74 17h18v15l-5 5h-5l-3 3v-3h-5V17z" fill="#ffffff" />
+                    <rect x="79" y="22" width="2.5" height="7" fill="#7e22ce" />
+                    <rect x="85" y="22" width="2.5" height="7" fill="#7e22ce" />
+                </g>
+
+                <!-- 2. Top-Center-Right Green WhatsApp Split Pill -->
+                <g class="pill-float-b glossy-3d" style="--r: 12deg;" transform="translate(945, 0)">
+                    <rect x="0" y="0" width="144" height="84" rx="42" fill="url(#waGreenGrad)" />
+                    <line x1="72" y1="0" x2="72" y2="84" stroke="#14532d" stroke-width="2.5" />
+                    <!-- Left Phone Bubble -->
+                    <circle cx="38" cy="40" r="15" fill="#ffffff" />
+                    <path
+                        d="M33 35c1-2 3-2 4 0l1 2c0 1-1 2-2 3 1 2 3 4 5 5 1-1 2-2 3-2l2 1c2 1 2 3 0 4-3 2-8-1-11-4s-6-8-4-11z"
+                        fill="#16a34a" />
+                    <!-- Right Phone Bubble -->
+                    <circle cx="106" cy="40" r="15" fill="#ffffff" />
+                    <path
+                        d="M101 35c1-2 3-2 4 0l1 2c0 1-1 2-2 3 1 2 3 4 5 5 1-1 2-2 3-2l2 1c2 1 2 3 0 4-3 2-8-1-11-4s-6-8-4-11z"
+                        fill="#16a34a" />
+                </g>
+
+                <!-- 3. Top-Right Gmail 'M' White Disc -->
+                <g class="pill-float-a glossy-3d" style="--r: 18deg;" transform="translate(1135, 16)">
+                    <circle cx="38" cy="38" r="38" fill="url(#whitePillGrad)" />
+                    <path d="M19 25l19 14 19-14v27H19V25z" fill="#f8fafc" />
+                    <path d="M19 26v26h7V36l12 9 12-9v16h7V26L38 41 19 26z" fill="#ef4444" />
+                </g>
+
+                <!-- 4. Far-Right Yellow/White Capsule -->
+                <g class="pill-float-b glossy-3d" style="--r: -28deg;" transform="translate(1245, 55)">
+                    <rect x="0" y="0" width="46" height="96" rx="23" fill="url(#snapYellowGrad)" />
+                    <rect x="0" y="48" width="46" height="48" rx="23" fill="#ffffff" />
+                    <circle cx="23" cy="26" r="6" fill="#ffffff" opacity="0.85" />
+                </g>
+
+                <!-- 5. Small Gmail Disc Mid-Left -->
+                <g class="pill-float-b glossy-3d" style="--r: -8deg;" transform="translate(698, 92)">
+                    <circle cx="28" cy="28" r="28" fill="url(#whitePillGrad)" />
+                    <path d="M14 19l14 10 14-10v19H14V19z" fill="#ffffff" />
+                    <path d="M14 20v18h5V27l9 6.5 9-6.5v11h5V20L28 30.5 14 20z" fill="#ef4444" />
+                </g>
+
+                <!-- 6. Instagram Gradient Pill / Square -->
+                <g class="pill-float-a glossy-3d" style="--r: 10deg;" transform="translate(622, 106)">
+                    <rect x="0" y="0" width="66" height="82" rx="22" fill="url(#instaGrad)" />
+                    <rect x="14" y="22" width="38" height="38" rx="11" stroke="#ffffff" stroke-width="4" fill="none" />
+                    <circle cx="33" cy="41" r="9" stroke="#ffffff" stroke-width="3.5" fill="none" />
+                    <circle cx="44" cy="29" r="2.8" fill="#ffffff" />
+                </g>
+
+                <!-- 7. LinkedIn 'in' White Capsule -->
+                <g class="pill-float-b glossy-3d" style="--r: -14deg;" transform="translate(722, 146)">
+                    <rect x="0" y="0" width="58" height="94" rx="29" fill="url(#whitePillGrad)" />
+                    <text x="15" y="60" font-family="Inter, sans-serif" font-weight="900" font-size="30"
+                        fill="#0284c7">in</text>
+                </g>
+
+                <!-- 8. Telegram Blue Circular Tablet -->
+                <g class="pill-float-a glossy-3d" style="--r: 6deg;" transform="translate(812, 102)">
+                    <circle cx="42" cy="42" r="42" fill="url(#skyBlueGrad)" />
+                    <path d="M22 42l35-14-6 31-11-9-7 6 1-10 23-18-27 17-10-4z" fill="#ffffff" />
+                </g>
+
+                <!-- 9. Flower Icon White Disc -->
+                <g class="pill-float-b glossy-3d" style="--r: 14deg;" transform="translate(925, 96)">
+                    <circle cx="48" cy="48" r="48" fill="url(#whitePillGrad)" />
+                    <g transform="translate(48, 48)">
+                        <ellipse cx="0" cy="-19" rx="7.5" ry="13" fill="#4ade80" />
+                        <ellipse cx="0" cy="19" rx="7.5" ry="13" fill="#22c55e" />
+                        <ellipse cx="-19" cy="0" rx="13" ry="7.5" fill="#4ade80" />
+                        <ellipse cx="19" cy="0" rx="13" ry="7.5" fill="#16a34a" />
+                        <ellipse cx="-13" cy="-13" rx="7.5" ry="12" transform="rotate(-45 -13 -13)" fill="#86efac" />
+                        <ellipse cx="13" cy="-13" rx="7.5" ry="12" transform="rotate(45 13 -13)" fill="#22c55e" />
+                        <ellipse cx="-13" cy="13" rx="7.5" ry="12" transform="rotate(45 -13 13)" fill="#f87171" />
+                        <ellipse cx="13" cy="13" rx="7.5" ry="12" transform="rotate(-45 13 13)" fill="#4ade80" />
+                        <circle cx="0" cy="0" r="9.5" fill="#facc15" />
+                    </g>
+                </g>
+
+                <!-- 10. YouTube Red & White Split Disc -->
+                <g class="pill-float-a glossy-3d" style="--r: 24deg;" transform="translate(1055, 92)">
+                    <circle cx="58" cy="58" r="58" fill="url(#ytRedGrad)" />
+                    <path d="M58 0 A58 58 0 0 1 58 116 Z" fill="#ffffff" />
+                    <rect x="66" y="42" width="28" height="20" rx="5" fill="#ef4444" />
+                    <polygon points="77,47 85,52 77,57" fill="#ffffff" />
+                </g>
+
+                <!-- 11. Skype Large Light-Blue Disc -->
+                <g class="pill-float-b glossy-3d" style="--r: -10deg;" transform="translate(572, 198)">
+                    <circle cx="56" cy="56" r="56" fill="url(#skyBlueGrad)" opacity="0.82" />
+                    <text x="39" y="75" font-family="Inter, sans-serif" font-weight="900" font-size="54"
+                        fill="#ffffff">S</text>
+                </g>
+
+                <!-- 12. Green WhatsApp Circle Bottom-Center -->
+                <g class="pill-float-a glossy-3d" style="--r: 12deg;" transform="translate(865, 202)">
+                    <circle cx="52" cy="52" r="52" fill="url(#waGreenGrad)" />
+                    <path
+                        d="M52 24a27 27 0 0 0-23.2 40.6L25 78l13.8-3.6A27 27 0 1 0 52 24zm13.4 38.2c-.6 1.6-3.4 3.1-4.7 3.3-1.2.2-2.8.3-4.5-.2-1-.3-2.4-.8-4.1-1.5-7.2-3.1-11.9-10.4-12.3-10.9-.4-.5-2.9-3.9-2.9-7.4s1.8-5.2 2.5-6c.6-.7 1.4-.9 1.9-.9h1.4c.4 0 1.1-.2 1.7 1.3.6 1.5 2.1 5.2 2.3 5.6.2.4.3.8 0 1.3-.2.5-.4.8-.8 1.2-.4.4-.8.9-1.1 1.2-.4.4-.8.8-.3 1.6.4.8 1.9 3.1 4 5 2.7 2.4 5 3.2 5.8 3.5.8.3 1.2.3 1.7-.2.5-.5 2-2.3 2.5-3.1.5-.8 1-.6 1.7-.4.7.3 4.4 2.1 5.2 2.5.8.4 1.3.6 1.5.9.2.4.2 2-.4 3.6z"
+                        fill="#ffffff" />
+                </g>
+
+                <!-- 13. Facebook Blue Disc -->
+                <g class="pill-float-b glossy-3d" style="--r: 15deg;" transform="translate(1018, 226)">
+                    <circle cx="50" cy="50" r="50" fill="url(#fbBlueGrad)" />
+                    <path
+                        d="M56 82V54h9l1.4-11H56v-7c0-3.2.9-5.4 5.5-5.4h5.9V20.8c-1-.1-4.5-.4-8.6-.4-8.5 0-14.3 5.2-14.3 14.7v7.9H34v11h9.5v28H56z"
+                        fill="#ffffff" />
+                </g>
+
+                <!-- 14. Instagram Disc Bottom-Right -->
+                <g class="pill-float-a glossy-3d" style="--r: -12deg;" transform="translate(1152, 242)">
+                    <circle cx="44" cy="44" r="44" fill="url(#instaGrad)" />
+                    <rect x="25" y="25" width="38" height="38" rx="11" stroke="#ffffff" stroke-width="3.6"
+                        fill="none" />
+                    <circle cx="44" cy="44" r="8.5" stroke="#ffffff" stroke-width="3.2" fill="none" />
+                    <circle cx="54" cy="34" r="2.4" fill="#ffffff" />
+                </g>
+
+                <!-- 15. Purple Viber Disc Far-Right -->
+                <g class="pill-float-b glossy-3d" style="--r: 18deg;" transform="translate(1258, 178)">
+                    <circle cx="46" cy="46" r="46" fill="url(#viberPurpleGrad)" />
+                    <path
+                        d="M62 57c-1.5 2.4-3.7 3.6-6.2 3.3-8.5-1.1-16.5-7.8-20.5-16.4-1.2-2.6-.3-5.4 2.1-7l2.6-1.7c1.4-.9 3.2-.5 4.2.8l2.7 3.7c.9 1.2.7 2.9-.4 3.9l-1.4 1.2c2.1 4.2 5.4 7.5 9.6 9.6l1.2-1.4c1-1.1 2.7-1.3 3.9-.4l3.7 2.7c1.3 1 1.7 2.8.8 4.2L62 57z"
+                        fill="#ffffff" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- Left Silver Readability Fade (Exact Match to image_3b7b8d.jpg) -->
+        <div
+            class="absolute inset-0 bg-gradient-to-r from-[#d7dce2] via-[#d7dce2]/90 md:via-[#d7dce2]/40 to-transparent pointer-events-none">
+        </div>
+
+        <!-- Right-Edge Diagonal Coral-Orange & Deep Biotech Teal Ribbons (Exact Match to image_3b7b8d.jpg) -->
+        <div
+            class="hidden sm:block absolute top-0 bottom-0 right-0 w-44 md:w-64 lg:w-72 pointer-events-none z-10 overflow-hidden">
+            <!-- Top-Right Vibrant Coral-Orange Wedge -->
+            <div class="absolute -top-8 -right-6 w-36 md:w-44 h-44 bg-[#F97316]/90 origin-top-right -rotate-[26deg]">
+            </div>
+            <!-- Overlapping Deep Biotech Teal / Blue Slanted Ribbon -->
+            <div
+                class="absolute -top-12 right-6 md:right-10 w-24 md:w-32 h-[145%] bg-[#0B4F6C]/70 origin-top -rotate-[24deg] backdrop-blur-[1px]">
+            </div>
+        </div>
+
+        <!-- Hero Left Content: Bold Blue 'Media' Title & 'Home > Pages > Media' Breadcrumb -->
+        <div class="relative z-20 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10 py-12">
+            <div class="max-w-xl">
+                <h1
+                    class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-[#1D5BB3] tracking-tight leading-tight mb-3">
+                    Media
+                </h1>
+                <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs sm:text-sm font-medium">
+                    <a href="index.html"
+                        class="text-[#1D5BB3] hover:text-misaeAmber transition-colors font-semibold">Home</a>
+                    <span class="text-white font-bold">&rsaquo;</span>
+                    <a href="media.html"
+                        class="text-[#1D5BB3] hover:text-misaeAmber transition-colors font-semibold">Pages</a>
+                    <span class="text-white font-bold">&rsaquo;</span>
+                    <span class="text-white font-semibold">Media</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. MEDIA GALLERY, PRESS & BRAND SHOWCASE ==================== -->
+    <section id="media-gallery" class="py-16 sm:py-24 bg-misaeIce">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Heading & Category Filter Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+                <div>
+                    <span
+                        class="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-misaeTeal mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-misaeAmber"></span>
+                        <span>// Newsroom &amp; Brand Communications</span>
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-misaeBlue tracking-tight">
+                        Media &amp; Press Highlights
+                    </h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+                        Explore announcements, healthcare awareness drives, product launches, and official media
+                        resources from Pronvia Healthcare Pvt. Ltd.
+                    </p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div id="media-filter-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Media categories">
+                    <button type="button" data-filter="all"
+                        class="media-tab active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-misaeBlue to-misaeTeal text-white shadow-sm transition cursor-pointer">
+                        All Media
+                    </button>
+                    <button type="button" data-filter="press"
+                        class="media-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-teal-100 hover:border-misaeAmber hover:text-misaeBlue transition cursor-pointer">
+                        Press Releases
+                    </button>
+                    <button type="button" data-filter="campaigns"
+                        class="media-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-teal-100 hover:border-misaeAmber hover:text-misaeBlue transition cursor-pointer">
+                        Events &amp; Campaigns
+                    </button>
+                    <button type="button" data-filter="brand"
+                        class="media-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-teal-100 hover:border-misaeAmber hover:text-misaeBlue transition cursor-pointer">
+                        Social &amp; Brand Kit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Responsive Media Cards Grid -->
+            <div id="media-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards rendered dynamically via JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 4. CORPORATE FOOTER (DEEP BIOTECH ROYAL NAVY) ==================== -->
+    <footer id="contact" class="bg-misaeFooter text-white pt-16 sm:pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+
+                <!-- Column 1: White Misae Logo, Mission Blurb & 4 Circular Coral Social Icons -->
+                <div class="lg:col-span-4">
+                    <a href="index.html" class="inline-block mb-5" aria-label="Pronvia Healthcare">
+                        <img src="logo.png" alt="Pronvia Healthcare PVT. LTD. logo" class="h-14 w-auto" />
+                    </a>
+                    <p class="text-sm text-teal-100/80 leading-relaxed mb-7">
+                        As human being age, they bring with them wisdom, experience, compassion and care for the
+                        society. They are also the ones who pass on these virtues to the next generation.
+                    </p>
+                    <!-- 4 Circular Coral-Gold Social Buttons -->
+                    <div class="flex items-center space-x-3">
+                        <a href="contact.html" aria-label="Twitter"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                        <a href="contact.html" aria-label="Facebook"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="contact.html" aria-label="Pinterest"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.636 7.868 6.357 9.328-.088-.792-.167-2.008.035-2.873.182-.781 1.174-4.977 1.174-4.977s-.3-.6-.3-1.486c0-1.392.807-2.432 1.812-2.432.854 0 1.267.641 1.267 1.41 0 .859-.547 2.143-.829 3.334-.236.997.5 1.81 1.483 1.81 1.78 0 3.148-1.877 3.148-4.586 0-2.398-1.723-4.075-4.184-4.075-2.85 0-4.523 2.138-4.523 4.347 0 .861.331 1.784.745 2.286a.3.3 0 0 1 .069.288c-.076.316-.245.997-.278 1.136-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z" />
+                            </svg>
+                        </a>
+                        <a href="contact.html" aria-label="Instagram"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="lg:col-span-3">
+                    <h3 class="font-display text-lg font-bold text-white mb-6">Quick Links</h3>
+                    <ul class="space-y-3.5 text-sm text-teal-100/85">
+                        <li>
+                            <a href="aboutus.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>About Misae</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="products.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Product</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="therapy.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Therapy</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="media.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Media</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Get in Touch</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Details -->
+                <div class="lg:col-span-5">
+                    <h3 class="font-display text-lg font-bold text-white mb-6">Contact</h3>
+                    <ul class="space-y-4 text-sm text-teal-100/85 leading-relaxed">
+                        <li class="flex items-start space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0 mt-1" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span><strong class="text-misaeAmber font-semibold">Registered Office:</strong> Plot No.24 KH No. 921,
+                                RG Compound, Ghaziabad City, Ghaziabad, Uttar Pradesh,India - 201009</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0 mt-1" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span><strong class="text-misaeAmber font-semibold">Marketing Office:</strong>Plot No.24 KH No. 921,
+                                RG Compound, Ghaziabad City, Ghaziabad, Uttar Pradesh,India - 201009</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0 mt-1" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span><strong class="text-misaeAmber font-semibold">Depo:</strong> Plot No.24 KH No. 921,
+                                RG Compound, Ghaziabad City, Ghaziabad, Uttar Pradesh,India - 201009</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                            </svg>
+                            <a href="mailto:admin@misaelife.com"
+                                class="hover:text-misaeAmber transition-colors">admin@pronviahealthcare.com</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                            </svg>
+                            <a href="tel:+918128002356" class="hover:text-misaeAmber transition-colors">+91
+                                7694370269 , 7678920233</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div class="border-t border-white/10 bg-[#041e2e] py-5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-teal-200/75">
+                &copy; Copyright 2023 Pronvia Healthcare PVT. LTD.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Scroll-to-Top Button -->
+    <button id="scroll-top-btn" type="button" aria-label="Scroll to top"
+        class="fixed bottom-5 right-5 z-50 w-10 h-10 rounded-lg bg-[#0B4F6C] hover:bg-misaeAmber text-white border border-white/20 shadow-xl flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none translate-y-3 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+    <!-- ==================== 5. MEDIA LIGHTBOX PREVIEW MODAL ==================== -->
+    <div id="media-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-teal-100 relative">
+            <button id="close-media-modal" type="button" aria-label="Close media preview"
+                class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-misaeAmber hover:text-white text-misaeBlue flex items-center justify-center shadow transition cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="h-60 sm:h-72 w-full bg-slate-100 overflow-hidden">
+                <img id="modal-media-img" src="" alt="" class="w-full h-full object-cover" />
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span id="modal-media-badge"
+                        class="px-3 py-1 rounded-full bg-teal-50 text-misaeTeal text-xs font-bold uppercase tracking-wider">Category</span>
+                    <span id="modal-media-date" class="text-xs font-medium text-slate-400">Date</span>
+                </div>
+                <h3 id="modal-media-title" class="font-display text-2xl font-extrabold text-misaeBlue mb-3">Title</h3>
+                <p id="modal-media-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6"></p>
+                <div class="flex justify-end">
+                    <button id="modal-media-done" type="button"
+                        class="px-6 py-2.5 rounded-full bg-gradient-to-r from-misaeBlue to-misaeTeal hover:from-misaeAmber hover:to-misaeAmberLight text-white font-semibold text-sm shadow transition cursor-pointer">
+                        Close Preview
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== EMBEDDED JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mediaItems = [
+                {
+                    id: 1,
+                    category: 'press',
+                    categoryLabel: 'Press Releases',
+                    date: 'October 2026',
+                    title: 'Pronvia Healthcare Expands Specialized Therapy Portfolio Across India',
+                    summary: 'Strengthening clinical access across pain management, menopausal care, antiulcers, and bone & joint health with WHO-GMP partner units.',
+                    image: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 2,
+                    category: 'campaigns',
+                    categoryLabel: 'Events & Campaigns',
+                    date: 'September 2026',
+                    title: 'Senior Wellness & Healthy Aging Awareness Initiative',
+                    summary: 'Community health camps and educational outreach focused on preventive care, mobility, and dignity for aging adults.',
+                    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 3,
+                    category: 'brand',
+                    categoryLabel: 'Social & Brand Kit',
+                    date: 'August 2026',
+                    title: 'Digital & Social Health Outreach Across Modern Channels',
+                    summary: 'Official brand visuals, medical awareness infographics, and practitioner updates shared across digital health networks.',
+                    image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 4,
+                    category: 'press',
+                    categoryLabel: 'Press Releases',
+                    date: 'July 2026',
+                    title: 'Quality Assurance & Cold-Chain Distribution Milestone',
+                    summary: 'Upgraded logistics and quality inspection protocols ensuring consistent formulation stability from Ahmedabad hub to distributors.',
+                    image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 5,
+                    category: 'campaigns',
+                    categoryLabel: 'Events & Campaigns',
+                    date: 'June 2026',
+                    title: 'Women’s Midlife & Menopause Education Forum',
+                    summary: 'Interactive clinical sessions supporting women’s health, bone density awareness, and non-hormonal care options.',
+                    image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 6,
+                    category: 'brand',
+                    categoryLabel: 'Social & Brand Kit',
+                    date: 'May 2026',
+                    title: 'Misae Corporate Identity & Packaging Guidelines',
+                    summary: 'Clear blister-pack hierarchy, color coding, and brand identity standards for partner distributors and media.',
+                    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80'
+                }
+            ];
+
+            const grid = document.getElementById('media-grid');
+            const tabs = document.querySelectorAll('.media-tab');
+
+            function renderMedia(filter = 'all') {
+                const list = filter === 'all'
+                    ? mediaItems
+                    : mediaItems.filter(item => item.category === filter);
+
+                grid.innerHTML = list.map(item => `
+          <article class="media-card bg-white rounded-3xl overflow-hidden border border-teal-100/80 shadow-mediaCard hover:shadow-mediaCardHover flex flex-col justify-between">
+            <div>
+              <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-100">
+                <img src="${item.image}" alt="${item.title}"
+                  onerror="this.src='https://placehold.co/800x500/0B4F6C/FFFFFF?text=Misae+Media'"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur text-misaeBlue text-xs font-bold shadow-sm">
+                  ${item.categoryLabel}
+                </span>
+              </div>
+              <div class="p-6">
+                <div class="text-xs font-semibold text-misaeAmber mb-2">${item.date}</div>
+                <h3 class="font-display text-lg font-bold text-misaeBlue leading-snug mb-2.5">${item.title}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">${item.summary}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-1">
+              <button type="button" data-media-id="${item.id}"
+                class="open-media-btn inline-flex items-center text-sm font-bold text-misaeTeal hover:text-misaeAmber transition-colors cursor-pointer">
+                <span>View Details</span>
+                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+                document.querySelectorAll('.open-media-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const found = mediaItems.find(m => m.id === Number(btn.dataset.mediaId));
+                        if (found) openModal(found);
+                    });
+                });
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.className = 'media-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-teal-100 hover:border-misaeAmber hover:text-misaeBlue transition cursor-pointer';
+                    });
+                    tab.className = 'media-tab active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-misaeBlue to-misaeTeal text-white shadow-sm transition cursor-pointer';
+                    renderMedia(tab.dataset.filter);
+                });
+            });
+
+            /* Lightbox Modal Logic */
+            const modal = document.getElementById('media-modal');
+            const modalImg = document.getElementById('modal-media-img');
+            const modalBadge = document.getElementById('modal-media-badge');
+            const modalDate = document.getElementById('modal-media-date');
+            const modalTitle = document.getElementById('modal-media-title');
+            const modalDesc = document.getElementById('modal-media-desc');
+
+            function openModal(item) {
+                modalImg.src = item.image;
+                modalImg.alt = item.title;
+                modalBadge.textContent = item.categoryLabel;
+                modalDate.textContent = item.date;
+                modalTitle.textContent = item.title;
+                modalDesc.textContent = item.summary;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            document.getElementById('close-media-modal').addEventListener('click', closeModal);
+            document.getElementById('modal-media-done').addEventListener('click', closeModal);
+            modal.addEventListener('click', e => {
+                if (e.target === modal) closeModal();
+            });
+
+            /* Mobile Menu & Scroll-to-Top */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                hamburgerIcon.classList.toggle('hidden', !isOpen);
+                closeIcon.classList.toggle('hidden', isOpen);
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+
+            const navbar = document.getElementById('navbar');
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('shadow-md', window.scrollY > 30);
+                if (window.scrollY > 240) {
+                    scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+                }
+            }, { passive: true });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            renderMedia('all');
+        });
+    </script>
+</body>
+
+</html>

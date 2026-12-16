@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pronvia Healthcare Pvt. Ltd. | Committed to Good Health</title>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for crisp corporate typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        misaeBlue: '#0B4F6C',
+                        misaeDarkBlue: '#083D56',
+                        misaeTeal: '#0D9488',
+                        misaeCyan: '#14B8A6',
+                        misaeSky: '#1E88E5',
+                        misaeDeepBg: '#0B1120',
+                        misaeFooter: '#0A3668',
+                        misaeAmber: '#F97316',
+                        misaeAmberLight: '#FB923C',
+                        misaeIce: '#F4F9F9',
+                    },
+                    boxShadow: {
+                        therapyCard: '0 18px 40px -12px rgba(2, 6, 23, 0.55)',
+                        therapyCardHover: '0 26px 52px -12px rgba(20, 184, 166, 0.28)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+
+        /* Futuristic Dark Hero Gradient Matching Video */
+        .therapy-hero-bg {
+            background:
+                radial-gradient(circle at 74% 48%, rgba(20, 184, 166, 0.20) 0%, rgba(11, 79, 108, 0.25) 32%, transparent 65%),
+                radial-gradient(circle at 18% 55%, rgba(30, 136, 229, 0.14) 0%, transparent 52%),
+                linear-gradient(115deg, #050d1a 0%, #07192d 48%, #092c46 100%);
+        }
+
+        /* Floating Holographic Icon Animations */
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        @keyframes floatDelayed {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                opacity: 0.72;
+                filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+            }
+
+            50% {
+                opacity: 1;
+                filter: drop-shadow(0 0 14px rgba(20, 184, 166, 0.85));
+            }
+        }
+
+        .holo-float-1 {
+            animation: floatSlow 4.6s ease-in-out infinite;
+        }
+
+        .holo-float-2 {
+            animation: floatDelayed 5.2s ease-in-out infinite;
+        }
+
+        .holo-float-3 {
+            animation: floatSlow 5.8s ease-in-out infinite 0.7s;
+        }
+
+        .holo-pulse {
+            animation: pulseGlow 3.6s ease-in-out infinite;
+        }
+
+        /* Therapy Card Styling (Exact Match to Video: White Rounded Card, Halftone Dots, Number Pill, Coral Icon) */
+        .therapy-card {
+            position: relative;
+            background-color: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .therapy-card:hover {
+            transform: translateY(-7px);
+            border-color: #F97316;
+            box-shadow: 0 24px 46px -12px rgba(249, 115, 22, 0.28);
+        }
+
+        /* Subtle Halftone Dot Matrix Pattern on Card Bottom-Right */
+        .halftone-corner {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 145px;
+            height: 115px;
+            background-image: radial-gradient(#cbd5e1 1.35px, transparent 1.35px);
+            background-size: 9px 9px;
+            opacity: 0.55;
+            mask-image: radial-gradient(circle at 100% 100%, black 22%, transparent 74%);
+            -webkit-mask-image: radial-gradient(circle at 100% 100%, black 22%, transparent 74%);
+            pointer-events: none;
+        }
+
+        /* Smooth Carousel Track */
+        .therapy-track {
+            display: flex;
+            transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+
+        .therapy-track.no-transition {
+            transition: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0B4F6C;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F97316;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-misaeAmber selection:text-white">
+
+    <!-- ==================== 1. GLASSMORPHISM FLOATING TOP HEADER / NAVBAR ==================== -->
+    <header id="navbar"
+        class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-teal-100/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Agar aap apni generated image file ko project mein save karke use kar rahe hain -->
+                <a href="index.html" class="flex items-center group focus:outline-none"
+                    aria-label="Pronvia Healthcare Home">
+                    <img src="logo.png" alt="Pronvia Healthcare PVT. LTD. logo"
+                        class="h-12 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-[1.02]" />
+                </a>
+
+                <!-- Desktop Navigation Links with Modern Pill Hover & Active States -->
+                <nav class="hidden lg:flex items-center space-x-2" aria-label="Primary Navigation">
+                    <a href="index.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Home
+                    </a>
+                    <a href="aboutus.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        About us
+                    </a>
+                    <a href="products.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Product
+                    </a>
+                    <a href="therapy.html"
+                        class="nav-link active px-4 py-2 rounded-full text-sm font-semibold text-misaeBlue bg-teal-50/90 border border-teal-200/70 transition-all">
+                        Therapy
+                    </a>
+                    <a href="media.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Media
+                    </a>
+                    <a href="contact.html"
+                        class="ml-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-misaeBlue to-misaeTeal hover:from-misaeAmber hover:to-misaeAmberLight shadow-sm hover:shadow-md transition-all">
+                        Get in Touch
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button"
+                    class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-misaeBlue hover:bg-teal-50 focus:outline-none transition"
+                    aria-expanded="false" aria-label="Open navigation menu">
+                    <svg id="hamburger-icon" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" stroke-width="2.2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-teal-100 shadow-xl">
+            <div class="px-4 pt-3 pb-6 space-y-1.5">
+                <a href="index.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-misaeBlue bg-teal-50">Home</a>
+                <a href="aboutus.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">About
+                    us</a>
+                <a href="products.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">Product</a>
+                <a href="therapy.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">Therapy</a>
+                <a href="media.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">Media</a>
+                <a href="contact.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-misaeBlue to-misaeTeal">Get
+                    in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. FUTURISTIC BIO-TECH 'THERAPY' HERO BANNER ==================== -->
+    <section id="therapy-hero"
+        class="relative w-full min-h-[270px] sm:min-h-[320px] lg:min-h-[355px] therapy-hero-bg overflow-hidden flex items-center select-none">
+
+        <!-- Subtle Tech Grid Overlay -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none"
+            style="background-image: linear-gradient(to right, rgba(20,184,166,0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,184,166,0.25) 1px, transparent 1px); background-size: 46px 46px;">
+        </div>
+
+        <!-- Right-Side Glowing Polygonal Wireframe Hand Holding Vial + Floating Holographic Therapy Circles (Exact Match to Video) -->
+        <div class="absolute right-0 top-0 bottom-0 w-full md:w-[66%] lg:w-[62%] pointer-events-none overflow-hidden">
+            <svg class="w-full h-full object-cover" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid slice"
+                xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Glowing Cyan / Teal Mesh Gradients -->
+                    <linearGradient id="wireCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95" />
+                        <stop offset="50%" stop-color="#14B8A6" stop-opacity="0.85" />
+                        <stop offset="100%" stop-color="#1E88E5" stop-opacity="0.45" />
+                    </linearGradient>
+                    <linearGradient id="vialGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+                        <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.85" />
+                        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.9" />
+                    </linearGradient>
+                    <radialGradient id="handAura" cx="55%" cy="55%" r="48%">
+                        <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.34" />
+                        <stop offset="55%" stop-color="#0284c7" stop-opacity="0.14" />
+                        <stop offset="100%" stop-color="#050d1a" stop-opacity="0" />
+                    </radialGradient>
+                    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+                        <feGaussianBlur stdDeviation="3.5" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Ambient Cyan Bioluminescent Glow -->
+                <ellipse cx="560" cy="210" rx="340" ry="185" fill="url(#handAura)" />
+
+                <!-- ===== LUMINOUS GLASS VIAL / TEST TUBE HELD IN CENTER ===== -->
+                <g transform="translate(388, 128) rotate(-14)" filter="url(#neonGlow)">
+                    <!-- Vial Cap -->
+                    <rect x="6" y="0" width="24" height="12" rx="3" fill="#38bdf8" fill-opacity="0.85" stroke="#bae6fd"
+                        stroke-width="1.2" />
+                    <!-- Glass Body -->
+                    <rect x="3" y="12" width="30" height="96" rx="14" fill="url(#vialGlow)" fill-opacity="0.28"
+                        stroke="#7dd3fc" stroke-width="1.8" />
+                    <!-- Glowing Liquid Level -->
+                    <path d="M5,52 L31,52 L31,93 C31,100 25,106 18,106 C11,106 5,100 5,93 Z" fill="#2dd4bf"
+                        fill-opacity="0.65" />
+                    <!-- Rising Bio-Bubbles -->
+                    <circle cx="14" cy="78" r="2.2" fill="#ffffff" />
+                    <circle cx="22" cy="66" r="1.8" fill="#ffffff" />
+                    <circle cx="17" cy="40" r="1.5" fill="#bae6fd" />
+                </g>
+
+                <!-- ===== LEFT & RIGHT WIREFRAME POLYGONAL HANDS REACHING TOWARD VIAL ===== -->
+                <g stroke="url(#wireCyan)" stroke-width="1.15" fill="none" opacity="0.9">
+                    <!-- Left Hand Forearm & Palm Triangulated Mesh -->
+                    <polygon points="150,375 245,305 295,355" fill="#0B4F6C" fill-opacity="0.22" />
+                    <polygon points="245,305 320,255 355,310 295,355" fill="#14B8A6" fill-opacity="0.16" />
+                    <polygon points="320,255 375,215 398,262 355,310" fill="#0284c7" fill-opacity="0.22" />
+                    <!-- Left Hand Fingers Wrapping Vial -->
+                    <polyline points="355,222 392,188 424,186" stroke-width="1.5" />
+                    <polyline points="368,238 406,208 432,208" stroke-width="1.5" />
+                    <polyline points="376,256 410,230 432,232" stroke-width="1.4" />
+                    <polyline points="372,274 402,254 422,256" stroke-width="1.3" />
+                    <!-- Cross Triangulation Lines (Left Hand) -->
+                    <line x1="205" y1="340" x2="320" y2="255" />
+                    <line x1="245" y1="305" x2="355" y2="310" />
+                    <line x1="295" y1="355" x2="375" y2="215" />
+                    <line x1="320" y1="255" x2="392" y2="188" />
+                    <line x1="355" y1="222" x2="398" y2="262" />
+
+                    <!-- Right Hand Forearm, Wrist & Palm Polygonal Mesh -->
+                    <polygon points="910,295 770,225 735,285 885,375" fill="#0B4F6C" fill-opacity="0.25" />
+                    <polygon points="770,225 650,185 625,248 735,285" fill="#14B8A6" fill-opacity="0.18" />
+                    <polygon points="650,185 535,165 520,228 625,248" fill="#0284c7" fill-opacity="0.22" />
+                    <polygon points="535,165 455,162 448,215 520,228" fill="#14B8A6" fill-opacity="0.24" />
+                    <!-- Right Hand Fingers -->
+                    <polyline points="535,165 468,142 426,148" stroke-width="1.5" />
+                    <polyline points="525,182 458,168 422,172" stroke-width="1.5" />
+                    <polyline points="520,202 456,192 424,196" stroke-width="1.4" />
+                    <polyline points="522,222 465,216 434,220" stroke-width="1.3" />
+                    <!-- Dense Polygonal Webbing (Right Hand) -->
+                    <line x1="895" y1="335" x2="735" y2="285" />
+                    <line x1="845" y1="262" x2="770" y2="225" />
+                    <line x1="770" y1="225" x2="735" y2="285" />
+                    <line x1="770" y1="225" x2="625" y2="248" />
+                    <line x1="710" y1="205" x2="650" y2="185" />
+                    <line x1="650" y1="185" x2="625" y2="248" />
+                    <line x1="650" y1="185" x2="520" y2="228" />
+                    <line x1="590" y1="175" x2="535" y2="165" />
+                    <line x1="535" y1="165" x2="520" y2="228" />
+                    <line x1="490" y1="163" x2="448" y2="215" />
+                    <line x1="468" y1="142" x2="458" y2="168" />
+                    <line x1="458" y1="168" x2="456" y2="192" />
+
+                    <!-- Glowing Mesh Vertices / Nodes -->
+                    <g fill="#7dd3fc" stroke="none">
+                        <circle cx="245" cy="305" r="2.5" />
+                        <circle cx="320" cy="255" r="2.8" />
+                        <circle cx="375" cy="215" r="2.6" />
+                        <circle cx="392" cy="188" r="2.5" />
+                        <circle cx="426" cy="148" r="2.5" />
+                        <circle cx="468" cy="142" r="2.8" />
+                        <circle cx="535" cy="165" r="3" />
+                        <circle cx="650" cy="185" r="3" />
+                        <circle cx="770" cy="225" r="3" />
+                        <circle cx="625" cy="248" r="2.6" />
+                        <circle cx="735" cy="285" r="2.8" />
+                        <circle cx="520" cy="228" r="2.6" />
+                    </g>
+                </g>
+
+                <!-- ===== FLOATING HOLOGRAPHIC CIRCULAR THERAPY BADGES AROUND VIAL (Exact Match to Video) ===== -->
+                <!-- Badge 1: Top-Center-Left (Menopause / Gynecology) -->
+                <g class="holo-float-1" transform="translate(342, 46)">
+                    <circle cx="0" cy="0" r="28" fill="#0B4F6C" fill-opacity="0.55" stroke="#38bdf8"
+                        stroke-width="1.6" />
+                    <circle cx="0" cy="0" r="23" fill="none" stroke="#14B8A6" stroke-width="0.9"
+                        stroke-dasharray="3 2" />
+                    <path
+                        d="M-11,-5 C-6,-5 -3,-2 0,-2 C3,-2 6,-5 11,-5 M-11,-5 C-14,-5 -15,-1 -12,1 M11,-5 C14,-5 15,-1 12,1 M-4,-2 L-2,10 L2,10 L4,-2"
+                        stroke="#F97316" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        fill="none" />
+                </g>
+
+                <!-- Badge 2: Top-Center-Right (Antibiotics / Capsules) -->
+                <g class="holo-float-2" transform="translate(425, 32)">
+                    <circle cx="0" cy="0" r="27" fill="#0B4F6C" fill-opacity="0.55" stroke="#38bdf8"
+                        stroke-width="1.6" />
+                    <rect x="-11" y="-5" width="22" height="10" rx="5" transform="rotate(-32)" stroke="#F97316"
+                        stroke-width="1.8" fill="none" />
+                    <line x1="-3" y1="-3" x2="3" y2="3" stroke="#F97316" stroke-width="1.6" />
+                </g>
+
+                <!-- Badge 3: Mid-Left (Reproductive / Wellness) -->
+                <g class="holo-float-3" transform="translate(278, 108)">
+                    <circle cx="0" cy="0" r="29" fill="#0B4F6C" fill-opacity="0.55" stroke="#38bdf8"
+                        stroke-width="1.6" />
+                    <circle cx="0" cy="-4" r="6" stroke="#F97316" stroke-width="1.8" fill="none" />
+                    <path d="M-9,10 C-9,4 9,4 9,10" stroke="#F97316" stroke-width="1.8" stroke-linecap="round"
+                        fill="none" />
+                </g>
+
+                <!-- Badge 4: Center-Left Next to Vial (Capsules & Tablets) -->
+                <g class="holo-float-1" transform="translate(348, 122)">
+                    <circle cx="0" cy="0" r="27" fill="#0B4F6C" fill-opacity="0.6" stroke="#2dd4bf"
+                        stroke-width="1.7" />
+                    <rect x="-10" y="-8" width="14" height="7" rx="3.5" transform="rotate(-25)" stroke="#F97316"
+                        stroke-width="1.7" fill="none" />
+                    <circle cx="6" cy="6" r="5" stroke="#F97316" stroke-width="1.7" fill="none" />
+                </g>
+
+                <!-- Badge 5: Upper-Right (BPH Management / Urology) -->
+                <g class="holo-float-2" transform="translate(492, 92)">
+                    <circle cx="0" cy="0" r="27" fill="#0B4F6C" fill-opacity="0.55" stroke="#38bdf8"
+                        stroke-width="1.6" />
+                    <path d="M-8,-6 C-8,4 8,4 8,-6 C8,-10 -8,-10 -8,-6 Z M0,2 L0,11 M-10,-8 L-6,-4 M10,-8 L6,-4"
+                        stroke="#F97316" stroke-width="1.7" stroke-linecap="round" fill="none" />
+                </g>
+
+                <!-- Badge 6: Lower-Center-Right (Antiulcers / Stomach) -->
+                <g class="holo-float-3" transform="translate(465, 168)">
+                    <circle cx="0" cy="0" r="26" fill="#0B4F6C" fill-opacity="0.6" stroke="#2dd4bf"
+                        stroke-width="1.7" />
+                    <path d="M-3,-10 C4,-10 9,-4 7,4 C5,10 -4,11 -8,6 C-11,2 -6,-2 -3,-4 Z" stroke="#F97316"
+                        stroke-width="1.7" stroke-linejoin="round" fill="none" />
+                </g>
+
+                <!-- Badge 7: Bottom-Left (Antispasmodics / Molecular Structure) -->
+                <g class="holo-float-2" transform="translate(302, 186)">
+                    <circle cx="0" cy="0" r="27" fill="#0B4F6C" fill-opacity="0.55" stroke="#38bdf8"
+                        stroke-width="1.6" />
+                    <polygon points="0,-9 8,-4 8,4 0,9 -8,4 -8,-4" stroke="#F97316" stroke-width="1.6" fill="none" />
+                    <line x1="8" y1="-4" x2="14" y2="-8" stroke="#F97316" stroke-width="1.6" />
+                    <line x1="-8" y1="4" x2="-14" y2="8" stroke="#F97316" stroke-width="1.6" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- Left-Side Gradient Readability Mask for Mobile/Tablet -->
+        <div
+            class="absolute inset-0 bg-gradient-to-r from-[#050d1a] via-[#050d1a]/85 md:via-[#050d1a]/55 to-transparent pointer-events-none">
+        </div>
+
+        <!-- Hero Left Content: Bold Cyan/Blue 'Therapy' Heading & Breadcrumb -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10 py-14">
+            <div class="max-w-xl">
+                <h1
+                    class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-[#1E88E5] tracking-tight leading-tight mb-3 drop-shadow-[0_2px_14px_rgba(30,136,229,0.28)]">
+                    Therapy
+                </h1>
+                <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs sm:text-sm font-medium">
+                    <a href="index.html"
+                        class="text-[#1E88E5] hover:text-misaeAmber transition-colors font-semibold">Home</a>
+                    <span class="text-slate-400 font-bold">&rsaquo;</span>
+                    <a href="therapy.html"
+                        class="text-[#1E88E5] hover:text-misaeAmber transition-colors font-semibold">Pages</a>
+                    <span class="text-slate-400 font-bold">&rsaquo;</span>
+                    <span class="text-white font-semibold">Therapy</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. DARK NAVY THERAPY CAROUSEL SHOWCASE (EXACT VIDEO LAYOUT) ==================== -->
+    <section id="therapy-showcase" class="relative bg-[#0B1120] py-16 sm:py-24 lg:py-28 border-t border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Carousel Viewport -->
+            <div class="relative overflow-hidden py-3" id="therapy-carousel-viewport">
+                <!-- Sliding Track -->
+                <div id="therapy-track" class="therapy-track -mx-3">
+                    <!-- Cards injected dynamically by JavaScript for seamless infinite sliding -->
+                </div>
+            </div>
+
+            <!-- Subtle Carousel Controls & Pagination Dots -->
+            <div class="mt-10 flex items-center justify-between">
+                <!-- Pagination Dots -->
+                <div id="therapy-dots" class="flex items-center space-x-2" aria-label="Therapy slides pagination"></div>
+
+                <!-- Prev / Next Navigation Buttons -->
+                <div class="flex items-center space-x-3">
+                    <button id="therapy-prev" type="button" aria-label="Previous therapies"
+                        class="w-11 h-11 rounded-xl bg-slate-800/80 hover:bg-misaeAmber text-white border border-slate-700 hover:border-misaeAmber flex items-center justify-center transition-all duration-300 shadow-md cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button id="therapy-next" type="button" aria-label="Next therapies"
+                        class="w-11 h-11 rounded-xl bg-slate-800/80 hover:bg-misaeTeal text-white border border-slate-700 hover:border-misaeTeal flex items-center justify-center transition-all duration-300 shadow-md cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 4. CORPORATE FOOTER (DEEP BIOTECH ROYAL NAVY) ==================== -->
+    <footer id="contact" class="bg-misaeFooter text-white pt-16 sm:pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+
+                <!-- Column 1: White Misae Logo, Mission Blurb & 4 Circular Coral Social Icons -->
+                <div class="lg:col-span-4">
+                    <a href="index.html" class="inline-block mb-5" aria-label="Pronvia Healthcare">
+                        <img src="logo.png" alt="Pronvia Healthcare PVT. LTD. logo" class="h-14 w-auto" />
+                    </a>
+                    <p class="text-sm text-teal-100/80 leading-relaxed mb-7">
+                        As human being age, they bring with them wisdom, experience, compassion and care for the
+                        society. They are also the ones who pass on these virtues to the next generation.
+                    </p>
+                    <!-- 4 Circular Coral-Gold Social Buttons -->
+                    <div class="flex items-center space-x-3">
+                        <a href="contact.html" aria-label="Twitter"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                        <a href="contact.html" aria-label="Facebook"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="contact.html" aria-label="Pinterest"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.636 7.868 6.357 9.328-.088-.792-.167-2.008.035-2.873.182-.781 1.174-4.977 1.174-4.977s-.3-.6-.3-1.486c0-1.392.807-2.432 1.812-2.432.854 0 1.267.641 1.267 1.41 0 .859-.547 2.143-.829 3.334-.236.997.5 1.81 1.483 1.81 1.78 0 3.148-1.877 3.148-4.586 0-2.398-1.723-4.075-4.184-4.075-2.85 0-4.523 2.138-4.523 4.347 0 .861.331 1.784.745 2.286a.3.3 0 0 1 .069.288c-.076.316-.245.997-.278 1.136-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z" />
+                            </svg>
+                        </a>
+                        <a href="contact.html" aria-label="Instagram"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="lg:col-span-3">
+                    <h3 class="font-display text-lg font-bold text-white mb-6">Quick Links</h3>
+                    <ul class="space-y-3.5 text-sm text-teal-100/85">
+                        <li>
+                            <a href="aboutus.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>About Misae</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="products.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Product</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="therapy.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Therapy</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="media.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Media</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Get in Touch</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Details -->
+                <div class="lg:col-span-5">
+                    <h3 class="font-display text-lg font-bold text-white mb-6">Contact</h3>
+                    <ul class="space-y-4 text-sm text-teal-100/85 leading-relaxed">
+                        <li class="flex items-start space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0 mt-1" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span><strong class="text-misaeAmber font-semibold">Registered Office:</strong> Plot No.24 KH No. 921,
+                                RG Compound, Ghaziabad City, Ghaziabad, Uttar Pradesh,India - 201009</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0 mt-1" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span><strong class="text-misaeAmber font-semibold">Marketing Office:</strong>Plot No.24 KH No. 921,
+                                RG Compound, Ghaziabad City, Ghaziabad, Uttar Pradesh,India - 201009</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0 mt-1" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span><strong class="text-misaeAmber font-semibold">Depo:</strong> Plot No.24 KH No. 921,
+                                RG Compound, Ghaziabad City, Ghaziabad, Uttar Pradesh,India - 201009</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                            </svg>
+                            <a href="mailto:admin@misaelife.com"
+                                class="hover:text-misaeAmber transition-colors">admin@pronviahealthcare.com</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                            </svg>
+                            <a href="tel:+918128002356" class="hover:text-misaeAmber transition-colors">+91
+                                7694370269 , 7678920233</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div class="border-t border-white/10 bg-[#041e2e] py-5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-teal-200/75">
+                &copy; Copyright 2023 Pronvia Healthcare PVT. LTD.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Scroll-to-Top Button (Rounded Square Matching Video Bottom-Right) -->
+    <button id="scroll-top-btn" type="button" aria-label="Scroll to top"
+        class="fixed bottom-5 right-5 z-50 w-10 h-10 rounded-lg bg-[#0B4F6C] hover:bg-misaeAmber text-white border border-white/20 shadow-xl flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none translate-y-3 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+    <!-- ==================== 5. THERAPY DETAIL & FORMULATION MODAL ==================== -->
+    <div id="therapy-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-teal-100 relative">
+            <button id="close-therapy-modal" type="button" aria-label="Close therapy details"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-teal-50 hover:bg-misaeAmber hover:text-white text-misaeBlue flex items-center justify-center transition cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="flex items-center space-x-3 mb-4">
+                <div id="modal-therapy-icon"
+                    class="w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center"></div>
+                <div>
+                    <span id="modal-therapy-num"
+                        class="inline-block px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-xs font-extrabold">01</span>
+                    <h3 id="modal-therapy-title" class="font-display text-2xl font-extrabold text-slate-900">Therapy
+                        Name</h3>
+                </div>
+            </div>
+
+            <p id="modal-therapy-desc" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+
+            <div class="bg-misaeIce rounded-2xl p-4 border border-teal-100 mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-misaeTeal block mb-2">Key Misae
+                    Formulations</span>
+                <div id="modal-therapy-brands" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="products.html"
+                    class="flex-1 text-center py-3 px-5 rounded-full bg-gradient-to-r from-misaeBlue to-misaeTeal hover:from-misaeAmber hover:to-misaeAmberLight text-white font-semibold text-sm shadow-md transition">
+                    Explore Related Products
+                </a>
+                <button id="modal-close-secondary" type="button"
+                    class="py-3 px-5 rounded-full border border-slate-200 hover:border-misaeBlue text-slate-700 font-semibold text-sm transition cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== EMBEDDED JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* 1. All 9 Therapeutic Divisions Ordered to Start with 08, 09, 01, 02, 03, 04 (Exact Video Sequence) */
+            const therapies = [
+                {
+                    num: '08',
+                    title: 'Pain Management',
+                    desc: 'Targeted anti-inflammatory, analgesic, and muscle-relaxant formulations engineered for rapid acute and chronic musculoskeletal pain relief.',
+                    brands: ['AB9', 'Dovy-A', 'Misae-SP', 'Vortoflam', 'Vorta Gel'],
+                    icon: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 10c0 6-3 10-3 16 0 4 3 7 7 7s7-3 7-7c0-6-3-10-3-16" />
+            <path d="M21 54c0-6 3-10 3-15 0-4 3-7 7-7s7 3 7 7c0 5 3 9 3 15" />
+            <circle cx="39" cy="31" r="9" stroke-dasharray="3 3" />
+            <path d="M47 21l5-4M49 31h6M47 41l5 4" />
+          </svg>`
+                },
+                {
+                    num: '09',
+                    title: 'Menopause',
+                    desc: 'Non-hormonal phytoestrogen and botanical extract therapies designed to ease vasomotor symptoms, bone density loss, and hormonal transition.',
+                    brands: ['40joy Tablets', 'Hueso', 'Misae-D3 60K'],
+                    icon: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 20c6 0 11 4 16 4s10-4 16-4" />
+            <path d="M16 20c-5 0-8 4-5 8 2 2 5 1 6-1" />
+            <path d="M48 20c5 0 8 4 5 8-2 2-5 1-6-1" />
+            <path d="M25 23l3 16c1 4 7 4 8 0l3-16" />
+            <path d="M32 39v11" />
+          </svg>`
+                },
+                {
+                    num: '01',
+                    title: 'Antibiotics',
+                    desc: 'Broad-spectrum beta-lactam, cephalosporin, macrolide, and antifungal anti-infectives formulated for dependable clinical eradication.',
+                    brands: ['C-furo-500', 'Moximisae-CV 625', 'Azithromisae-500', 'Doxycycline 100mg', 'Flumisae-150'],
+                    icon: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="14" y="22" width="32" height="15" rx="7.5" transform="rotate(-38 30 29.5)" />
+            <line x1="25" y1="24" x2="35" y2="35" />
+            <circle cx="42" cy="43" r="8" />
+            <line x1="36.5" y1="37.5" x2="47.5" y2="48.5" />
+          </svg>`
+                },
+                {
+                    num: '02',
+                    title: 'Antispasmodics',
+                    desc: 'Selective smooth-muscle relaxant combinations that relieve abdominal colic, renal spasm, and dysmenorrhea without sedation.',
+                    brands: ['Drotaverine & Mefenamic Tablets'],
+                    icon: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" stroke="#F97316" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="24,18 33,23 33,33 24,38 15,33 15,23" />
+            <polygon points="42,28 51,33 51,43 42,48 33,43 33,33" />
+            <line x1="24" y1="18" x2="24" y2="11" />
+            <line x1="15" y1="33" x2="9" y2="37" />
+            <line x1="42" y1="48" x2="42" y2="55" />
+            <circle cx="24" cy="10" r="2.2" />
+            <circle cx="8" cy="38" r="2.2" />
+            <circle cx="42" cy="56" r="2.2" />
+          </svg>`
+                },
+                {
+                    num: '03',
+                    title: 'Antiulcers',
+                    desc: 'Enteric-coated proton pump inhibitors and prokinetic capsules providing 24-hour acid suppression and GERD mucosal protection.',
+                    brands: ['BEP-20 L', 'Panto-DSR', 'Pantoprazole 40mg', 'Rabeprazole 20mg', 'Rabe-Plus'],
+                    icon: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M27 12v8c0 4-6 6-9 12-4 8 1 19 11 20 11 1 19-7 19-18 0-9-6-15-12-15-3 0-5 2-6 4" />
+            <path d="M24 34c2 3 7 3 9 0" stroke-dasharray="2 3" />
+          </svg>`
+                },
+                {
+                    num: '04',
+                    title: 'BPH Management',
+                    desc: 'Standardized phytosterol and uro-selective supportive therapies promoting healthy prostate volume and urinary flow comfort.',
+                    brands: ['Sitofit-D Capsules'],
+                    icon: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 14c4 4 6 8 7 13" />
+            <path d="M48 14c-4 4-6 8-7 13" />
+            <path d="M20 27c0-4 24-4 24 0 0 11-6 18-12 18s-12-7-12-18z" />
+            <path d="M32 45v9" />
+          </svg>`
+                },
+                {
+                    num: '05',
+                    title: 'Bone & Joint Care',
+                    desc: 'Bioavailable calcium citrate malate, Vitamin K2-7, and cartilage-regenerating complexes for fracture healing and osteoarthritis.',
+                    brands: ['Hueso', 'Hueso-Plus', 'Mobiral', 'Mobiral-Plus'],
+                    icon: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 18a5 5 0 1 1 7-6l19 19a5 5 0 1 1-6 7l-1-1-12 12 1 1a5 5 0 1 1-7 6l-1-1-1 1a5 5 0 1 1-6-7l12-12-1-1a5 5 0 0 1-1-7z" />
+          </svg>`
+                },
+                {
+                    num: '06',
+                    title: 'Nutraceuticals',
+                    desc: 'Evidence-backed neuro-vitamins, antioxidants, and hematinic supplements supporting immunity, nerve health, and vitality.',
+                    brands: ['Nitbest-M', 'Dovy-Plus', 'Ferromisae-XT', 'Misae-D3 60K'],
+                    icon: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 50s-16-10.5-16-22a9 9 0 0 1 16-5.6A9 9 0 0 1 48 28c0 11.5-16 22-16 22z" />
+            <polyline points="23,30 28,30 31,25 34,35 37,30 41,30" />
+          </svg>`
+                },
+                {
+                    num: '07',
+                    title: 'Respiratory & Allergy',
+                    desc: 'Dual-action antihistamine and leukotriene receptor antagonists for seasonal allergic rhinitis and bronchial comfort.',
+                    brands: ['Levocetirizine & Montelukast'],
+                    icon: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 12v16" />
+            <path d="M32 28c-6 0-16 6-16 18 0 4 3 6 7 6 5 0 9-4 9-10" />
+            <path d="M32 28c6 0 16 6 16 18 0 4-3 6-7 6-5 0-9-4-9-10" />
+          </svg>`
+                }
+            ];
+
+            /* 2. Render Therapy Cards into Infinite Carousel Track */
+            const track = document.getElementById('therapy-track');
+            const dotsContainer = document.getElementById('therapy-dots');
+            const viewport = document.getElementById('therapy-carousel-viewport');
+
+            // Duplicate array once for seamless infinite scrolling
+            const loopItems = [...therapies, ...therapies];
+
+            track.innerHTML = loopItems
+                .map(
+                    (item, index) => `
+          <div class="therapy-slide shrink-0 px-3 w-full sm:w-1/2 lg:w-1/4" data-therapy-idx="${index % therapies.length}">
+            <article tabindex="0" role="button" aria-label="${item.title} (${item.num})"
+              class="therapy-card h-[225px] sm:h-[235px] p-7 flex flex-col justify-between shadow-therapyCard">
+              
+              <!-- Halftone Dot Pattern in Bottom-Right Corner -->
+              <div class="halftone-corner"></div>
+
+              <!-- Top Row: Coral Outline Icon (Left) + Rounded Light-Gray Number Pill (Right) -->
+              <div class="relative z-10 flex items-start justify-between">
+                <div class="transition-transform duration-300 group-hover:scale-105">
+                  ${item.icon}
+                </div>
+                <div class="px-3.5 py-1.5 rounded-lg bg-[#F1F3F6] border border-slate-200/60">
+                  <span class="font-display font-extrabold text-3xl sm:text-[34px] leading-none text-[#DCDFE4] tracking-tight">
+                    ${item.num}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Bottom Row: Bold Therapy Title -->
+              <div class="relative z-10 pt-4">
+                <h2 class="font-display font-extrabold text-lg sm:text-[19px] text-slate-900 tracking-tight">
+                  ${item.title}
+                </h2>
+              </div>
+            </article>
+          </div>
+        `
+                )
+                .join('');
+
+            /* 3. Carousel State, Auto-Play (Every 2.8s like Video), Drag/Swipe & Controls */
+            let currentIndex = 0;
+            let autoPlayTimer = null;
+            let isTransitioning = false;
+
+            function getVisibleCount() {
+                if (window.innerWidth >= 1024) return 4;
+                if (window.innerWidth >= 640) return 2;
+                return 1;
+            }
+
+            // Render Pagination Dots
+            dotsContainer.innerHTML = therapies
+                .map(
+                    (_, idx) => `
+          <button type="button" data-dot="${idx}" aria-label="Go to slide ${idx + 1}"
+            class="therapy-dot h-2.5 rounded-full transition-all duration-300 cursor-pointer ${idx === 0 ? 'w-7 bg-misaeAmber' : 'w-2.5 bg-slate-700 hover:bg-slate-500'
+                        }">
+          </button>
+        `
+                )
+                .join('');
+
+            function updateDots() {
+                const normalized = ((currentIndex % therapies.length) + therapies.length) % therapies.length;
+                document.querySelectorAll('.therapy-dot').forEach((dot, i) => {
+                    if (i === normalized) {
+                        dot.className = 'therapy-dot h-2.5 w-7 rounded-full bg-misaeAmber transition-all duration-300 cursor-pointer';
+                    } else {
+                        dot.className = 'therapy-dot h-2.5 w-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all duration-300 cursor-pointer';
+                    }
+                });
+            }
+
+            function moveToSlide(idx, instant = false) {
+                const visible = getVisibleCount();
+                const stepPercent = 100 / visible;
+                if (instant) {
+                    track.classList.add('no-transition');
+                } else {
+                    track.classList.remove('no-transition');
+                }
+                track.style.transform = `translateX(-${idx * stepPercent}%)`;
+                updateDots();
+            }
+
+            function nextSlide() {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                currentIndex++;
+                moveToSlide(currentIndex, false);
+            }
+
+            function prevSlide() {
+                if (isTransitioning) return;
+                if (currentIndex <= 0) {
+                    currentIndex = therapies.length;
+                    moveToSlide(currentIndex, true);
+                    // Force reflow before animating backward
+                    void track.offsetWidth;
+                }
+                isTransitioning = true;
+                currentIndex--;
+                moveToSlide(currentIndex, false);
+            }
+
+            track.addEventListener('transitionend', () => {
+                isTransitioning = false;
+                if (currentIndex >= therapies.length) {
+                    currentIndex = currentIndex % therapies.length;
+                    moveToSlide(currentIndex, true);
+                }
+            });
+
+            function startAutoPlay() {
+                stopAutoPlay();
+                autoPlayTimer = setInterval(nextSlide, 2800);
+            }
+
+            function stopAutoPlay() {
+                if (autoPlayTimer) clearInterval(autoPlayTimer);
+            }
+
+            document.getElementById('therapy-next').addEventListener('click', () => {
+                nextSlide();
+                startAutoPlay();
+            });
+
+            document.getElementById('therapy-prev').addEventListener('click', () => {
+                prevSlide();
+                startAutoPlay();
+            });
+
+            document.querySelectorAll('.therapy-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    currentIndex = Number(dot.dataset.dot);
+                    moveToSlide(currentIndex, false);
+                    startAutoPlay();
+                });
+            });
+
+            viewport.addEventListener('mouseenter', stopAutoPlay);
+            viewport.addEventListener('mouseleave', startAutoPlay);
+
+            // Touch Swipe Support for Mobile & Tablet
+            let touchStartX = 0;
+            viewport.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+                stopAutoPlay();
+            }, { passive: true });
+
+            viewport.addEventListener('touchend', e => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 40) {
+                    diff > 0 ? nextSlide() : prevSlide();
+                }
+                startAutoPlay();
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                moveToSlide(currentIndex, true);
+            });
+
+            // Start Carousel
+            moveToSlide(0, true);
+            startAutoPlay();
+
+            /* 4. Interactive Therapy Detail Modal */
+            const therapyModal = document.getElementById('therapy-modal');
+            const modalIcon = document.getElementById('modal-therapy-icon');
+            const modalNum = document.getElementById('modal-therapy-num');
+            const modalTitle = document.getElementById('modal-therapy-title');
+            const modalDesc = document.getElementById('modal-therapy-desc');
+            const modalBrands = document.getElementById('modal-therapy-brands');
+
+            function openTherapyModal(therapy) {
+                modalIcon.innerHTML = therapy.icon;
+                modalNum.textContent = `THERAPY DIVISION ${therapy.num}`;
+                modalTitle.textContent = therapy.title;
+                modalDesc.textContent = therapy.desc;
+                modalBrands.innerHTML = therapy.brands
+                    .map(b => `<span class="px-3 py-1 rounded-full bg-white border border-teal-200 text-xs font-bold text-misaeBlue">${b}</span>`)
+                    .join('');
+                therapyModal.classList.remove('hidden');
+                therapyModal.classList.add('flex');
+            }
+
+            function closeTherapyModal() {
+                therapyModal.classList.add('hidden');
+                therapyModal.classList.remove('flex');
+            }
+
+            document.querySelectorAll('.therapy-slide').forEach(slide => {
+                slide.addEventListener('click', () => {
+                    const idx = Number(slide.dataset.therapyIdx);
+                    openTherapyModal(therapies[idx]);
+                });
+            });
+
+            document.getElementById('close-therapy-modal').addEventListener('click', closeTherapyModal);
+            document.getElementById('modal-close-secondary').addEventListener('click', closeTherapyModal);
+            therapyModal.addEventListener('click', e => {
+                if (e.target === therapyModal) closeTherapyModal();
+            });
+
+            /* 5. Mobile Menu & Scroll-to-Top Button */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                hamburgerIcon.classList.toggle('hidden', !isOpen);
+                closeIcon.classList.toggle('hidden', isOpen);
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+
+            const navbar = document.getElementById('navbar');
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('shadow-md', window.scrollY > 30);
+                if (window.scrollY > 240) {
+                    scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+                }
+            }, { passive: true });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+
+</html>

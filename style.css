@@ -1,0 +1,182 @@
+        /* Custom Animations, Masked Typography & Visual Effects */
+        :root {
+            --blue-primary: #0B4F6C;
+            --blue-deep: #083D56;
+            --teal-vibrant: #0D9488;
+            --amber-accent: #F97316;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: #0f172a;
+            background-color: #ffffff;
+        }
+
+        /* Split-color Signature CTA Button ("Read More" / "More Products") */
+        .btn-split {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0B4F6C 0%, #0D9488 100%);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.9rem 2.2rem 0.9rem 2.6rem;
+            border-radius: 9999px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 10px 24px rgba(11, 79, 108, 0.28);
+            cursor: pointer;
+        }
+
+        .btn-split::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 16px;
+            background: linear-gradient(180deg, #F97316 0%, #FB923C 100%);
+            transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1;
+        }
+
+        .btn-split:hover::before {
+            width: 100%;
+        }
+
+        .btn-split span {
+            position: relative;
+            z-index: 2;
+            transition: color 0.25s ease;
+        }
+
+        .btn-split:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(249, 115, 22, 0.34);
+        }
+
+        /* Slide 2 Bold White-Outlined Headline Text Effect */
+        .hero-outlined-text {
+            color: #F97316;
+            -webkit-text-stroke: 2px #ffffff;
+            paint-order: stroke fill;
+            text-shadow: 0 8px 28px rgba(6, 40, 61, 0.42);
+        }
+
+        @media (min-width: 768px) {
+            .hero-outlined-text {
+                -webkit-text-stroke: 3.5px #ffffff;
+            }
+        }
+
+        /* Tagline Banner Masked Gradient / Photo Texture Text */
+        .tagline-masked-text {
+            background: linear-gradient(95deg, #0B4F6C 0%, #0D9488 28%, #F97316 55%, #083D56 80%, #EA580C 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.03em;
+        }
+
+        /* Therapy Section Subtle Wave & Biotech Mesh Texture */
+        .therapy-bg {
+            background: radial-gradient(circle at 18% 15%, #0D9488 0%, #0B4F6C 48%, #06283D 100%);
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(249, 115, 22, 0.14) 0%, transparent 50%),
+                repeating-radial-gradient(circle at 50% 120%, transparent 0, transparent 28px, rgba(255, 255, 255, 0.035) 29px, transparent 30px);
+        }
+
+        /* Subtle Dot Matrix Pattern inside Cards */
+        .dot-matrix {
+            background-image: radial-gradient(#99f6e4 1.5px, transparent 1.5px);
+            background-size: 11px 11px;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Slide Transition */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.03);
+            transition: opacity 0.85s ease-in-out, transform 1.1s ease-out, visibility 0.85s;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        /* Continuous Smooth Marquee for Brand Logos */
+        @keyframes logoMarquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: logoMarquee 26s linear infinite;
+        }
+
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Floating pulse on hero pills */
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        .animate-float-slow {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F4F9F9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0B4F6C;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F97316;
+        }

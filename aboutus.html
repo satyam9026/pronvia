@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pronvia Healthcare Pvt. Ltd. | Committed to Good Health</title>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for crisp corporate typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        misaeBlue: '#0B4F6C',
+                        misaeDarkBlue: '#083D56',
+                        misaeTeal: '#0D9488',
+                        misaeCyan: '#14B8A6',
+                        misaeFooter: '#06283D',
+                        misaeAmber: '#F97316',
+                        misaeAmberLight: '#FB923C',
+                        misaeIce: '#F4F9F9',
+                    },
+                    boxShadow: {
+                        card: '0 18px 40px -8px rgba(11, 79, 108, 0.12)',
+                        cardHover: '0 28px 55px -12px rgba(11, 79, 108, 0.22)',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: #0f172a;
+            background-color: #ffffff;
+        }
+
+        /* Split-color Signature CTA Button */
+        .btn-split {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0B4F6C 0%, #0D9488 100%);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.85rem 2.1rem 0.85rem 2.5rem;
+            border-radius: 9999px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 10px 24px rgba(11, 79, 108, 0.25);
+            cursor: pointer;
+        }
+
+        .btn-split::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 15px;
+            background: linear-gradient(180deg, #F97316 0%, #FB923C 100%);
+            transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1;
+        }
+
+        .btn-split:hover::before {
+            width: 100%;
+        }
+
+        .btn-split span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-split:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(249, 115, 22, 0.32);
+        }
+
+        /* Tagline Masked Gradient Text */
+        .tagline-masked-text {
+            background: linear-gradient(95deg, #0B4F6C 0%, #0D9488 30%, #F97316 58%, #083D56 85%, #EA580C 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.02em;
+        }
+
+        /* Subtle Dot Matrix Pattern */
+        .dot-matrix {
+            background-image: radial-gradient(#99f6e4 1.5px, transparent 1.5px);
+            background-size: 11px 11px;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Continuous Brand Logo Marquee */
+        @keyframes logoMarquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: logoMarquee 26s linear infinite;
+        }
+
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F4F9F9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0B4F6C;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F97316;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-misaeAmber selection:text-white">
+
+    <!-- ==================== 1. GLASSMORPHISM FLOATING TOP HEADER / NAVBAR ==================== -->
+    <header id="navbar"
+        class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-teal-100/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Agar aap apni generated image file ko project mein save karke use kar rahe hain -->
+                <a href="index.html" class="flex items-center group focus:outline-none"
+                    aria-label="Pronvia Healthcare Home">
+                    <img src="logo.png" alt="Pronvia Healthcare PVT. LTD. logo"
+                        class="h-12 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-[1.02]" />
+                </a>
+
+                <!-- Desktop Navigation Links with Modern Pill Hover & Active States -->
+                <nav class="hidden lg:flex items-center space-x-2" aria-label="Primary Navigation">
+                    <a href="index.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Home
+                    </a>
+                    <a href="aboutus.html"
+                        class="nav-link active px-4 py-2 rounded-full text-sm font-semibold text-misaeBlue bg-teal-50/90 border border-teal-200/70 transition-all">
+                        About us
+                    </a>
+                    <a href="products.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Product
+                    </a>
+                    <a href="therapy.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Therapy
+                    </a>
+                    <a href="media.html"
+                        class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-misaeBlue hover:bg-teal-50/60 transition-all">
+                        Media
+                    </a>
+                    <a href="contact.html"
+                        class="ml-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-misaeBlue to-misaeTeal hover:from-misaeAmber hover:to-misaeAmberLight shadow-sm hover:shadow-md transition-all">
+                        Get in Touch
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button"
+                    class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-misaeBlue hover:bg-teal-50 focus:outline-none transition"
+                    aria-expanded="false" aria-label="Open navigation menu">
+                    <svg id="hamburger-icon" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" stroke-width="2.2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-teal-100 shadow-xl">
+            <div class="px-4 pt-3 pb-6 space-y-1.5">
+                <a href="index.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-misaeBlue bg-teal-50">Home</a>
+                <a href="aboutus.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">About
+                    us</a>
+                <a href="products.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">Product</a>
+                <a href="therapy.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">Therapy</a>
+                <a href="media.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-teal-50/60 hover:text-misaeBlue">Media</a>
+                <a href="contact.html"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-misaeBlue to-misaeTeal">Get
+                    in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. EXACT INNER-PAGE "ABOUT US" HERO BANNER (MATCHING image_2eb982.jpg) ==================== -->
+    <section id="about-hero"
+        class="relative w-full h-[210px] sm:h-[250px] lg:h-[275px] overflow-hidden bg-[#dce3ea] border-b border-slate-200/80 select-none flex items-center">
+
+        <!-- Layer 1: Subtle Gloved Doctor / Medical Touch Background Image -->
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1920&q=80"
+            onerror="this.style.display='none'" alt="Medical professional interacting with digital health interface"
+            class="absolute inset-0 w-full h-full object-cover object-left opacity-25 grayscale contrast-75 pointer-events-none" />
+        <!-- Cool Light-Grey / Ice-Teal Wash -->
+        <div
+            class="absolute inset-0 bg-gradient-to-r from-[#e2e7ed]/95 via-[#dce4ec]/85 to-[#cfd9e4]/80 pointer-events-none">
+        </div>
+
+        <!-- Layer 2: Futuristic Hexagonal Medical Interface Watermark SVG (Exact Match to image_2eb982.jpg) -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 280"
+            preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <g opacity="0.32" stroke="#8b9bb0" stroke-width="1.4" fill="none">
+                <!-- Hexagon 1 (Left-Center with "MEDICAL" text) -->
+                <polygon points="560,25 650,25 695,105 650,185 560,185 515,105" />
+                <text x="605" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600"
+                    font-size="13" fill="#7c8da3" stroke="none" letter-spacing="1">MEDICAL</text>
+
+                <!-- Hexagon 2 (Top-Center Filled Soft Slate-Blue) -->
+                <polygon points="710,-35 800,-35 845,45 800,125 710,125 665,45" fill="#9fb0c4" fill-opacity="0.35"
+                    stroke="none" />
+
+                <!-- Hexagon 3 (Clipboard Icon Hexagon) -->
+                <polygon points="860,30 950,30 995,110 950,190 860,190 815,110" fill="#9fb0c4" fill-opacity="0.28"
+                    stroke="none" />
+                <text x="905" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600"
+                    font-size="11" fill="#7c8da3" stroke="none">MEDICAL</text>
+                <!-- Clipboard Icon -->
+                <rect x="883" y="68" width="44" height="62" rx="5" fill="#9fb0c4" fill-opacity="0.55" stroke="none" />
+                <rect x="895" y="62" width="20" height="10" rx="2" fill="#8b9bb0" stroke="none" />
+                <line x1="892" y1="88" x2="918" y2="88" stroke="#e2e7ed" stroke-width="3" stroke-linecap="round" />
+                <line x1="892" y1="101" x2="918" y2="101" stroke="#e2e7ed" stroke-width="3" stroke-linecap="round" />
+                <line x1="892" y1="114" x2="910" y2="114" stroke="#e2e7ed" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Hexagon 4 (Doctor Silhouette Hexagon) -->
+                <polygon points="1010,-35 1100,-35 1145,45 1100,125 1010,125 965,45" fill="#9fb0c4" fill-opacity="0.25"
+                    stroke="none" />
+                <circle cx="1055" cy="24" r="14" fill="#e2e7ed" stroke="none" />
+                <path d="M1032 68 C1032 48, 1078 48, 1078 68 L1078 96 L1032 96 Z" fill="#e2e7ed" stroke="none" />
+
+                <!-- Hexagon 5 (Blood Drops Icon Hexagon) -->
+                <polygon points="1160,30 1250,30 1295,110 1250,190 1160,190 1115,110" fill="#9fb0c4" fill-opacity="0.32"
+                    stroke="none" />
+                <path d="M1205 72 C1205 72, 1192 92, 1192 102 A13 13 0 0 0 1218 102 C1218 92, 1205 72, 1205 72 Z"
+                    fill="#e2e7ed" stroke="none" />
+                <path d="M1185 88 C1185 88, 1177 101, 1177 108 A8 8 0 0 0 1193 108 C1193 101, 1185 88, 1185 88 Z"
+                    fill="#e2e7ed" stroke="none" />
+                <path d="M1225 88 C1225 88, 1217 101, 1217 108 A8 8 0 0 0 1233 108 C1233 101, 1225 88, 1225 88 Z"
+                    fill="#e2e7ed" stroke="none" />
+
+                <!-- Hexagon 6 (First Aid Kit Hexagon) -->
+                <polygon points="1310,-35 1400,-35 1445,45 1400,125 1310,125 1265,45" fill="#9fb0c4" fill-opacity="0.3"
+                    stroke="none" />
+                <rect x="1330" y="26" width="50" height="38" rx="5" fill="#9fb0c4" fill-opacity="0.6" stroke="none" />
+                <path d="M1346 26 V18 H1364 V26" stroke="#9fb0c4" stroke-width="3" />
+                <path d="M1355 37 V53 M1347 45 H1363" stroke="#e2e7ed" stroke-width="4" stroke-linecap="round" />
+
+                <!-- Bottom Row Hexagons (Eye, Wheelchair, Syringe) -->
+                <polygon points="710,140 800,140 845,220 800,300 710,300 665,220" fill="#9fb0c4" fill-opacity="0.3"
+                    stroke="none" />
+                <path d="M726 218 Q755 192 784 218 Q755 244 726 218 Z" fill="#e2e7ed" stroke="none" />
+                <circle cx="755" cy="218" r="9" fill="#9fb0c4" stroke="none" />
+
+                <polygon points="1010,140 1100,140 1145,220 1100,300 1010,300 965,220" fill="#9fb0c4"
+                    fill-opacity="0.32" stroke="none" />
+                <circle cx="1052" cy="228" r="16" stroke="#e2e7ed" stroke-width="3.5" />
+                <path d="M1046 196 V222 H1072 L1078 242" stroke="#e2e7ed" stroke-width="3.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+
+                <polygon points="1310,140 1400,140 1445,220 1400,300 1310,300 1265,220" fill="#9fb0c4"
+                    fill-opacity="0.28" stroke="none" />
+                <g transform="translate(1355,215) rotate(-45)">
+                    <rect x="-20" y="-6" width="34" height="12" rx="2" fill="#e2e7ed" stroke="none" />
+                    <line x1="14" y1="0" x2="28" y2="0" stroke="#e2e7ed" stroke-width="2.5" />
+                    <line x1="-26" y1="0" x2="-20" y2="0" stroke="#e2e7ed" stroke-width="2.5" />
+                </g>
+            </g>
+        </svg>
+
+        <!-- Layer 3: Right-Edge Overlapping Diagonal Geometric Ribbons (Exact Match to image_2eb982.jpg, Harmonized with Misae Biotech Teal & Coral) -->
+        <svg class="absolute right-0 top-0 h-full w-[240px] sm:w-[340px] lg:w-[420px] pointer-events-none"
+            viewBox="0 0 420 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Downward-Sloping Top-Right Coral-Orange Diagonal Shape -->
+            <polygon points="215,0 420,0 420,195" fill="#F97316" fill-opacity="0.86" />
+            <!-- Steeper Upward-Rightward Deep Biotech Teal Diagonal Ribbon (Multiply Blend for Exact Overlap Triangle) -->
+            <polygon points="335,0 420,0 420,95 270,280 175,280" fill="#0B4F6C" fill-opacity="0.78"
+                style="mix-blend-mode: multiply;" />
+        </svg>
+
+        <!-- Layer 4: Left-Aligned Crisp Heading & Breadcrumb ("About Us" / "Home > Pages > About") -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10">
+            <div class="max-w-xl">
+                <h1
+                    class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-misaeBlue tracking-tight leading-tight mb-2.5">
+                    About Us
+                </h1>
+                <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs sm:text-sm font-medium">
+                    <a href="index.html"
+                        class="text-misaeBlue hover:text-misaeAmber transition-colors font-semibold">Home</a>
+                    <span class="text-slate-500 font-bold">&rsaquo;</span>
+                    <a href="aboutus.html"
+                        class="text-misaeBlue hover:text-misaeAmber transition-colors font-semibold">Pages</a>
+                    <span class="text-slate-500 font-bold">&rsaquo;</span>
+                    <span class="text-white font-semibold drop-shadow-[0_1px_2px_rgba(11,79,108,0.35)]">About</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. COMPANY OVERVIEW & HERITAGE SECTION ==================== -->
+    <section id="about-overview" class="py-20 sm:py-28 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+                <!-- Left Column: Overlapping Dual Pharma Images + Floating WHO-GMP Badge -->
+                <div class="lg:col-span-6 reveal relative">
+                    <div class="relative mx-auto max-w-lg sm:max-w-xl pb-12 sm:pb-16">
+                        <div class="dot-matrix w-32 h-44 absolute -top-4 right-12 sm:right-20 z-0 opacity-85"></div>
+                        <div class="w-3 h-14 bg-misaeTeal/80 rounded-full absolute top-1/3 right-4 sm:right-10 z-0">
+                        </div>
+
+                        <!-- Floating WHO-GMP & ISO 9001:2015 Certified Badge -->
+                        <div
+                            class="absolute -top-3 left-2 sm:left-4 z-30 bg-white/95 backdrop-blur-md border border-teal-100 shadow-lg rounded-2xl px-4 py-2.5 flex items-center space-x-3">
+                            <span
+                                class="w-9 h-9 rounded-xl bg-teal-50 text-misaeTeal flex items-center justify-center font-extrabold text-xs">GMP</span>
+                            <div>
+                                <p class="text-xs font-extrabold text-slate-900 leading-tight">WHO-GMP &amp; ISO
+                                    9001:2015</p>
+                                <p class="text-[11px] font-semibold text-misaeTeal">Certified Quality Excellence</p>
+                            </div>
+                        </div>
+
+                        <!-- Circular Rotary Tablet Press Image -->
+                        <div
+                            class="relative z-10 w-64 h-64 sm:w-80 sm:h-80 md:w-[340px] md:h-[340px] rounded-full overflow-hidden border-8 border-white shadow-2xl ring-4 ring-teal-50 bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x600/cbd5e1/0B4F6C?text=Tablet+Manufacturing';"
+                                alt="Pharmaceutical Rotary Tablet Press"
+                                class="w-full h-full object-cover grayscale contrast-110 brightness-95 hover:scale-105 transition-transform duration-700" />
+                            <div class="absolute inset-0 bg-misaeTeal/15 mix-blend-multiply"></div>
+                        </div>
+
+                        <!-- Bottom-Right Rounded Square Card -->
+                        <div
+                            class="relative sm:absolute z-20 -mt-12 sm:mt-0 sm:bottom-0 sm:right-2 ml-auto w-60 sm:w-72 h-44 sm:h-48 rounded-2xl overflow-hidden border-[6px] border-white shadow-2xl ring-2 ring-teal-100 bg-teal-50">
+                            <img src="https://images.unsplash.com/photo-1563213126-a4273aed2016?auto=format&fit=crop&w=800&q=80"
+                                onerror="this.onerror=null;this.src='https://placehold.co/500x360/0B4F6C/ffffff?text=Sterile+Filling+Line';"
+                                alt="Pharmaceutical Sterile Filling Line"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                            <div class="absolute inset-0 bg-gradient-to-tr from-misaeBlue/30 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Narrative, Quote Callout & Interactive Pill Tabs -->
+                <div class="lg:col-span-6 reveal">
+                    <div
+                        class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-teal-50 border border-teal-100 text-misaeTeal font-semibold text-xs tracking-wider uppercase mb-3">
+                        <span class="font-extrabold">//</span>
+                        <span>Who We Are</span>
+                    </div>
+                    <h2
+                        class="font-display text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-slate-900 leading-tight mb-5">
+                        Welcome to Pronvia Healthcare Pvt. Ltd.
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed mb-6">
+                        As human beings age, they bring with them wisdom, experience, compassion, and care for society.
+                        Headquartered in Ahmedabad, Gujarat, Pronvia Healthcare Pvt. Ltd. is dedicated to developing
+                        high-efficacy, affordable pharmaceutical and nutraceutical formulations that safeguard dignity,
+                        vitality, and wellness across generations.
+                    </p>
+
+                    <!-- Highlighted Quote Callout Box -->
+                    <div class="relative bg-misaeIce border-l-4 border-misaeTeal rounded-r-2xl p-5 mb-7 shadow-sm">
+                        <p class="text-slate-800 font-semibold text-sm sm:text-[15.5px] leading-relaxed">
+                            “<span class="text-misaeBlue font-extrabold">Innovating Healthcare, Enriching Lives</span> —
+                            While medical science works relentlessly to maintain physiology, our mission is to spread
+                            awareness, quality, and compassionate care to our ageing adults.”
+                        </p>
+                    </div>
+
+                    <!-- Interactive Tabs: Our Story | Quality Assurance | R&D Excellence -->
+                    <div class="mb-7">
+                        <div class="flex flex-wrap gap-2 mb-4" role="tablist">
+                            <button type="button" data-tab="story"
+                                class="about-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-misaeBlue text-white shadow-sm transition cursor-pointer">
+                                Our Story
+                            </button>
+                            <button type="button" data-tab="quality"
+                                class="about-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-teal-50 text-misaeBlue hover:bg-teal-100 transition cursor-pointer">
+                                Quality Assurance
+                            </button>
+                            <button type="button" data-tab="rnd"
+                                class="about-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-teal-50 text-misaeBlue hover:bg-teal-100 transition cursor-pointer">
+                                R&amp;D Excellence
+                            </button>
+                        </div>
+                        <div id="tab-content"
+                            class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 text-sm text-slate-600 leading-relaxed min-h-[96px]">
+                            Founded with a Swadeshi vision to deliver world-class healthcare solutions, Misae Life
+                            Sciences has grown into a trusted partner for over 8,000+ doctors and 80,000+ patients
+                            across India through ethical marketing and therapeutic precision.
+                        </div>
+                    </div>
+
+                    <a href="contact.html" class="btn-split">
+                        <span>Partner With Us</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. MISSION, VISION & CORE VALUES CARDS ==================== -->
+    <section id="mission-vision" class="py-16 sm:py-20 bg-misaeIce border-y border-teal-100/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span
+                    class="inline-block px-3.5 py-1 rounded-full bg-white border border-teal-100 text-misaeTeal text-xs font-bold uppercase tracking-wider mb-3">Our
+                    Core Philosophy</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">Guided by Purpose &amp;
+                    Integrity</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+                <!-- Card 1: Mission -->
+                <div
+                    class="reveal group relative bg-white rounded-2xl p-7 sm:p-8 shadow-card hover:shadow-cardHover transition-all duration-300 hover:-translate-y-2 overflow-hidden flex items-start space-x-5 border border-teal-100 border-t-4 border-t-misaeBlue">
+                    <div
+                        class="flex-shrink-0 w-14 h-14 rounded-2xl bg-teal-50 flex items-center justify-center text-misaeBlue group-hover:text-misaeTeal transition-colors">
+                        <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="24" cy="24" r="18" />
+                            <circle cx="24" cy="24" r="11" />
+                            <circle cx="24" cy="24" r="4" />
+                            <path d="M35 13L43 5M37 5h6v6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Mission</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Swadeshi on top by bringing innovative, quality &amp; purposeful products that elevate
+                            patient recovery and geriatric care.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Vision -->
+                <div
+                    class="reveal group relative bg-gradient-to-br from-misaeBlue via-misaeDarkBlue to-misaeTeal rounded-2xl p-7 sm:p-8 shadow-xl hover:shadow-cardHover transition-all duration-300 md:-translate-y-2 hover:-translate-y-4 overflow-hidden flex items-start space-x-5 text-white border-t-4 border-t-misaeCyan">
+                    <div
+                        class="flex-shrink-0 w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-white">
+                        <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M6 26c4.5-7.5 11-11 18-11s13.5 3.5 18 11c-4.5 7.5-11 11-18 11S10.5 33.5 6 26z"
+                                stroke-linejoin="round" />
+                            <circle cx="24" cy="26" r="5" />
+                            <path d="M24 6v5M15 9l2.5 4M33 9l-2.5 4" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-xl font-bold text-white mb-2">Vision</h3>
+                        <p class="text-sm text-teal-50 leading-relaxed">
+                            To make the world a better, healthier space to live in through accessible and trusted
+                            pharmaceutical breakthroughs.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Values -->
+                <div
+                    class="reveal group relative bg-gradient-to-br from-misaeAmber to-misaeAmberLight rounded-2xl p-7 sm:p-8 shadow-card hover:shadow-cardHover transition-all duration-300 hover:-translate-y-2 overflow-hidden flex items-start space-x-5 text-white border-t-4 border-t-amber-200">
+                    <div
+                        class="flex-shrink-0 w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white">
+                        <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path
+                                d="M14 23v16H9a2 2 0 0 1-2-2V25a2 2 0 0 1 2-2h5zm0 0l6-11a3 3 0 0 1 5.5 1.7V21h9.5a3 3 0 0 1 2.9 3.7l-2.5 11A3 3 0 0 1 32.5 38H14"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M24 5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3 1-2z"
+                                fill="currentColor" stroke="none" />
+                        </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-xl font-bold text-white mb-2">Values</h3>
+                        <p class="text-sm text-orange-50 leading-relaxed">
+                            Encourage, Empower, and Educate healthcare professionals and communities for sustainable
+                            growth and wellbeing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ANIMATED KEY MILESTONES / STATS STRIP ==================== -->
+    <section id="milestones" class="relative py-20 sm:py-24 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-4xl mx-auto mb-16">
+                <h2
+                    class="tagline-masked-text font-display font-black text-2xl sm:text-4xl lg:text-[40px] uppercase leading-tight">
+                    COMMITTED TO GOOD HEALTH THROUGH QUALITY, SAFETY AND EDUCATION.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7">
+                <!-- Counter 1 -->
+                <div
+                    class="reveal bg-misaeIce/80 backdrop-blur-md rounded-2xl p-6 sm:p-7 border border-teal-100 shadow-card flex flex-col items-center text-center group hover:-translate-y-1.5 transition-all duration-300">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-white border border-teal-100 flex items-center justify-center mb-4 group-hover:border-misaeAmber transition">
+                        <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="15" r="5" stroke="#0B4F6C" stroke-width="2.2" />
+                            <path d="M15 33c0-4.97 4.03-9 9-9s9 4.03 9 9" stroke="#0B4F6C" stroke-width="2.2"
+                                stroke-linecap="round" />
+                            <circle cx="12" cy="18" r="3.5" stroke="#F97316" stroke-width="2" />
+                            <circle cx="36" cy="18" r="3.5" stroke="#0D9488" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-1">
+                        <span class="counter-value" data-target="80000" data-suffix="+">0</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-misaeTeal">Healthcare Professionals &amp; Patients
+                    </p>
+                </div>
+
+                <!-- Counter 2 -->
+                <div
+                    class="reveal bg-misaeIce/80 backdrop-blur-md rounded-2xl p-6 sm:p-7 border border-teal-100 shadow-card flex flex-col items-center text-center group hover:-translate-y-1.5 transition-all duration-300">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-white border border-teal-100 flex items-center justify-center mb-4 group-hover:border-misaeAmber transition">
+                        <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="15" r="6" stroke="#0B4F6C" stroke-width="2.2" />
+                            <path d="M13 36c0-6.1 4.9-11 11-11s11 4.9 11 11" stroke="#0B4F6C" stroke-width="2.2"
+                                stroke-linecap="round" />
+                            <path d="M19 26v5a5 5 0 0 0 10 0v-5" stroke="#F97316" stroke-width="2.2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-1">
+                        <span class="counter-value" data-target="8000" data-suffix="+">0</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-misaeTeal">Retail Pharmacies &amp; Doctors</p>
+                </div>
+
+                <!-- Counter 3 -->
+                <div
+                    class="reveal bg-misaeIce/80 backdrop-blur-md rounded-2xl p-6 sm:p-7 border border-teal-100 shadow-card flex flex-col items-center text-center group hover:-translate-y-1.5 transition-all duration-300">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-white border border-teal-100 flex items-center justify-center mb-4 group-hover:border-misaeAmber transition">
+                        <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+                            <rect x="10" y="16" width="14" height="22" rx="2.5" stroke="#0B4F6C" stroke-width="2.2" />
+                            <rect x="12" y="11" width="10" height="5" rx="1" fill="#F97316" />
+                            <rect x="27" y="14" width="12" height="24" rx="2" stroke="#F97316" stroke-width="2.2" />
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-1">
+                        <span class="counter-value" data-target="50" data-suffix="+">0</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-misaeTeal">Quality Formulations</p>
+                </div>
+
+                <!-- Counter 4 -->
+                <div
+                    class="reveal bg-misaeIce/80 backdrop-blur-md rounded-2xl p-6 sm:p-7 border border-teal-100 shadow-card flex flex-col items-center text-center group hover:-translate-y-1.5 transition-all duration-300">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-white border border-teal-100 flex items-center justify-center mb-4 group-hover:border-misaeAmber transition">
+                        <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="14" stroke="#0B4F6C" stroke-width="2.2" />
+                            <ellipse cx="24" cy="24" rx="6.5" ry="14" stroke="#0B4F6C" stroke-width="2" />
+                            <path d="M10 24h28" stroke="#0D9488" stroke-width="1.8" />
+                            <circle cx="11" cy="14" r="2.5" fill="#F97316" />
+                            <circle cx="37" cy="34" r="2.5" fill="#F97316" />
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-1">
+                        <span class="counter-value" data-target="9" data-suffix=" +">0</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-misaeTeal">Therapeutic Divisions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. WHY CHOOSE MISAE / QUALITY & MANUFACTURING STANDARDS ==================== -->
+    <section id="quality-standards"
+        class="py-20 sm:py-24 bg-gradient-to-br from-misaeBlue via-misaeDarkBlue to-misaeFooter text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span
+                    class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-teal-200 text-xs font-bold uppercase tracking-wider mb-3">Why
+                    Choose Misae</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-4">Uncompromising Quality
+                    &amp; Manufacturing Standards</h2>
+                <p class="text-teal-100/80 text-sm sm:text-base">Every batch undergoes multi-stage analytical testing to
+                    ensure global safety benchmarks and optimal bioavailability.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div
+                    class="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-7 hover:bg-white/15 hover:-translate-y-1.5 transition-all duration-300">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-misaeAmber text-white flex items-center justify-center mb-5 shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">WHO-GMP Facilities</h3>
+                    <p class="text-sm text-teal-100/80 leading-relaxed">
+                        State-of-the-art automated manufacturing plants engineered to meet stringent WHO-GMP and
+                        Schedule-M norms.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div
+                    class="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-7 hover:bg-white/15 hover:-translate-y-1.5 transition-all duration-300">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-misaeTeal text-white flex items-center justify-center mb-5 shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Stringent Quality Control</h3>
+                    <p class="text-sm text-teal-100/80 leading-relaxed">
+                        Dedicated QA/QC laboratories verifying raw API purity, stability profiles, and zero-defect
+                        blister packaging.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div
+                    class="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-7 hover:bg-white/15 hover:-translate-y-1.5 transition-all duration-300">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-misaeAmber text-white flex items-center justify-center mb-5 shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Pan-India Distribution</h3>
+                    <p class="text-sm text-teal-100/80 leading-relaxed">
+                        Temperature-monitored logistics and agile C&amp;F depots ensuring uninterrupted availability
+                        across urban and rural India.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div
+                    class="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-7 hover:bg-white/15 hover:-translate-y-1.5 transition-all duration-300">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-misaeTeal text-white flex items-center justify-center mb-5 shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Patient-Centric Innovation</h3>
+                    <p class="text-sm text-teal-100/80 leading-relaxed">
+                        Targeted therapies in Nutraceuticals, Pain Management, Menopause Care, and Geriatric Wellness
+                        for better compliance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. BRAND PARTNERS STRIP ==================== -->
+    <section id="brands" class="py-12 bg-white border-t border-teal-100/60 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative overflow-hidden py-2">
+                <div class="animate-marquee flex items-center space-x-14 sm:space-x-20">
+                    <div class="flex items-center space-x-14 sm:space-x-20 shrink-0">
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                            <span
+                                class="font-display font-black text-2xl sm:text-3xl text-[#be185d] tracking-tight">40<span
+                                    class="font-bold italic text-[#db2777]">joy</span></span>
+                        </div>
+                        <div
+                            class="flex items-center space-x-1.5 select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                            <span
+                                class="w-6 h-6 rounded-full border-2 border-[#0B4F6C] flex items-center justify-center text-[#F97316] font-black text-xs">M</span>
+                            <span
+                                class="font-display font-extrabold text-2xl text-[#0B4F6C] tracking-tight">Mobiral</span>
+                        </div>
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                            <span
+                                class="font-display font-black text-2xl sm:text-3xl text-[#0D9488] tracking-tight">Hues<span
+                                    class="text-[#F97316]">o</span></span>
+                        </div>
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                            <span class="font-display font-black text-2xl sm:text-3xl text-[#b91c1c]">SAF<span
+                                    class="font-semibold text-[#16a34a] italic">heal</span></span>
+                        </div>
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                            <span class="font-display font-black text-2xl sm:text-3xl text-[#0D9488]">Bep-<span
+                                    class="text-[#0B4F6C]">20L</span></span>
+                        </div>
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                            <span class="font-display font-extrabold text-2xl sm:text-3xl text-[#0284c7]">Nit<span
+                                    class="text-[#F97316]">best</span></span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-14 sm:space-x-20 shrink-0" aria-hidden="true">
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                            <span
+                                class="font-display font-black text-2xl sm:text-3xl text-[#be185d] tracking-tight">40<span
+                                    class="font-bold italic text-[#db2777]">joy</span></span>
+                        </div>
+                        <div
+                            class="flex items-center space-x-1.5 select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                            <span
+                                class="w-6 h-6 rounded-full border-2 border-[#0B4F6C] flex items-center justify-center text-[#F97316] font-black text-xs">M</span>
+                            <span
+                                class="font-display font-extrabold text-2xl text-[#0B4F6C] tracking-tight">Mobiral</span>
+                        </div>
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                            <span
+                                class="font-display font-black text-2xl sm:text-3xl text-[#0D9488] tracking-tight">Hues<span
+                                    class="text-[#F97316]">o</span></span>
+                        </div>
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                            <span class="font-display font-black text-2xl sm:text-3xl text-[#b91c1c]">SAF<span
+                                    class="font-semibold text-[#16a34a] italic">heal</span></span>
+                        </div>
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                            <span class="font-display font-black text-2xl sm:text-3xl text-[#0D9488]">Bep-<span
+                                    class="text-[#0B4F6C]">20L</span></span>
+                        </div>
+                        <div
+                            class="flex items-center select-none grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                            <span class="font-display font-extrabold text-2xl sm:text-3xl text-[#0284c7]">Nit<span
+                                    class="text-[#F97316]">best</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CORPORATE FOOTER ==================== -->
+    <footer id="contact" class="bg-misaeFooter text-white pt-16 sm:pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+
+                <!-- Column 1: White Misae Logo, Mission Blurb & 4 Circular Coral Social Icons -->
+                <div class="lg:col-span-4">
+                    <a href="index.html" class="inline-block mb-5" aria-label="Pronvia Healthcare">
+                        <img src="logo.png" alt="Pronvia Healthcare PVT. LTD. logo" class="h-14 w-auto" />
+                    </a>
+                    <p class="text-sm text-teal-100/80 leading-relaxed mb-7">
+                        As human being age, they bring with them wisdom, experience, compassion and care for the
+                        society. They are also the ones who pass on these virtues to the next generation.
+                    </p>
+                    <!-- 4 Circular Coral-Gold Social Buttons -->
+                    <div class="flex items-center space-x-3">
+                        <a href="contact.html" aria-label="Twitter"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                        <a href="contact.html" aria-label="Facebook"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="contact.html" aria-label="Pinterest"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.636 7.868 6.357 9.328-.088-.792-.167-2.008.035-2.873.182-.781 1.174-4.977 1.174-4.977s-.3-.6-.3-1.486c0-1.392.807-2.432 1.812-2.432.854 0 1.267.641 1.267 1.41 0 .859-.547 2.143-.829 3.334-.236.997.5 1.81 1.483 1.81 1.78 0 3.148-1.877 3.148-4.586 0-2.398-1.723-4.075-4.184-4.075-2.85 0-4.523 2.138-4.523 4.347 0 .861.331 1.784.745 2.286a.3.3 0 0 1 .069.288c-.076.316-.245.997-.278 1.136-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z" />
+                            </svg>
+                        </a>
+                        <a href="contact.html" aria-label="Instagram"
+                            class="w-10 h-10 rounded-full bg-misaeAmber hover:bg-misaeTeal text-white flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="lg:col-span-3">
+                    <h3 class="font-display text-lg font-bold text-white mb-6">Quick Links</h3>
+                    <ul class="space-y-3.5 text-sm text-teal-100/85">
+                        <li>
+                            <a href="aboutus.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>About Misae</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="products.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Product</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="therapy.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Therapy</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="media.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Media</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html"
+                                class="group inline-flex items-center hover:text-misaeAmber transition-colors">
+                                <span
+                                    class="mr-2 text-misaeAmber font-bold transition-transform group-hover:translate-x-1">&rsaquo;</span>
+                                <span>Get in Touch</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Details -->
+                <div class="lg:col-span-5">
+                    <h3 class="font-display text-lg font-bold text-white mb-6">Contact</h3>
+                    <ul class="space-y-4 text-sm text-teal-100/85 leading-relaxed">
+                        <li class="flex items-start space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0 mt-1" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span><strong class="text-misaeAmber font-semibold">Registered Office:</strong> Plot No.24 KH No. 921,
+                                RG Compound, Ghaziabad City, Ghaziabad, Uttar Pradesh,India - 201009</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0 mt-1" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span><strong class="text-misaeAmber font-semibold">Marketing Office:</strong>Plot No.24 KH No. 921,
+                                RG Compound, Ghaziabad City, Ghaziabad, Uttar Pradesh,India - 201009</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0 mt-1" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span><strong class="text-misaeAmber font-semibold">Depo:</strong> Plot No.24 KH No. 921,
+                                RG Compound, Ghaziabad City, Ghaziabad, Uttar Pradesh,India - 201009</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                            </svg>
+                            <a href="mailto:admin@misaelife.com"
+                                class="hover:text-misaeAmber transition-colors">admin@pronviahealthcare.com</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-4 h-4 text-misaeAmber flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                            </svg>
+                            <a href="tel:+918128002356" class="hover:text-misaeAmber transition-colors">+91
+                                7694370269 , 7678920233</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div class="border-t border-white/10 bg-[#041e2e] py-5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-teal-200/75">
+                &copy; Copyright 2023 Pronvia Healthcare PVT. LTD.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll-to-Top Button -->
+    <button id="scroll-top-btn" type="button" aria-label="Scroll to top"
+        class="fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-gradient-to-tr from-misaeBlue to-misaeTeal hover:from-misaeAmber hover:to-misaeAmberLight text-white shadow-xl flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none translate-y-3 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+    <!-- Interactive Quote / Partnership Modal -->
+    <div id="quote-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-teal-100 relative">
+            <button id="close-quote-modal" type="button" aria-label="Close modal"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-teal-50 hover:bg-misaeAmber hover:text-white text-misaeBlue flex items-center justify-center transition cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <span
+                class="inline-block px-3 py-1 rounded-full bg-teal-50 text-misaeTeal text-xs font-bold uppercase tracking-wider mb-3">Business
+                &amp; Distribution Enquiry</span>
+            <h3 class="font-display text-2xl font-extrabold text-slate-900 mb-2">Request a Quote</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-5">Connect with Pronvia Healthcare Pvt. Ltd. for PCD Pharma
+                Franchise, Institutional Supply, or Third-Party Manufacturing.</p>
+            <form id="quote-form" class="space-y-3.5">
+                <input type="text" required placeholder="Your Full Name"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-misaeTeal" />
+                <input type="email" required placeholder="Email Address"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-misaeTeal" />
+                <input type="tel" required placeholder="Phone Number"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-misaeTeal" />
+                <textarea rows="3" placeholder="Tell us about your requirement..."
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-misaeTeal"></textarea>
+                <button type="submit"
+                    class="w-full py-3 rounded-full bg-gradient-to-r from-misaeBlue to-misaeTeal hover:from-misaeAmber hover:to-misaeAmberLight text-white font-semibold text-sm shadow-md transition cursor-pointer">
+                    Submit Enquiry
+                </button>
+            </form>
+            <div id="quote-success"
+                class="hidden mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-misaeBlue text-xs font-semibold text-center">
+                Thank you! Our team at Pronvia Healthcare will reach out to you shortly.
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== EMBEDDED JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* 1. Mobile Navigation Toggle */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                hamburgerIcon.classList.toggle('hidden', !isOpen);
+                closeIcon.classList.toggle('hidden', isOpen);
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+
+            /* 2. Interactive Tabs (Our Story | Quality Assurance | R&D Excellence) */
+            const tabContentMap = {
+                story: 'Founded with a Swadeshi vision to deliver world-class healthcare solutions, Pronvia Healthcare has grown into a trusted partner for over 8,000+ doctors and 80,000+ patients across India through ethical marketing and therapeutic precision.',
+                quality: 'Our WHO-GMP & ISO 9001:2015 certified manufacturing facilities follow zero-compromise quality assurance protocols—from raw material quarantine and HPLC testing to alu-alu moisture-barrier blister packaging.',
+                rnd: 'Our formulation scientists focus on enhanced bioavailability, sustained-release drug delivery systems, and evidence-based nutraceutical combinations tailored for geriatric and chronic care.'
+            };
+            const tabButtons = document.querySelectorAll('.about-tab');
+            const tabContentEl = document.getElementById('tab-content');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabButtons.forEach(b => {
+                        b.classList.remove('active', 'bg-misaeBlue', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-teal-50', 'text-misaeBlue');
+                    });
+                    btn.classList.add('active', 'bg-misaeBlue', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-teal-50', 'text-misaeBlue');
+                    tabContentEl.textContent = tabContentMap[btn.dataset.tab];
+                });
+            });
+
+            /* 3. Scroll Reveal & Scroll-to-Top */
+            const navbar = document.getElementById('navbar');
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('shadow-md', window.scrollY > 30);
+                if (window.scrollY > 320) {
+                    scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+                }
+            }, { passive: true });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.14 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            /* 4. Animated Scroll-Triggered Counters */
+            const milestonesSection = document.getElementById('milestones');
+            const counterEls = document.querySelectorAll('.counter-value');
+            let countersAnimated = false;
+
+            function animateCounters() {
+                counterEls.forEach(el => {
+                    const target = Number(el.dataset.target);
+                    const suffix = el.dataset.suffix || '';
+                    const duration = 1800;
+                    const startTime = performance.now();
+
+                    function update(now) {
+                        const elapsed = now - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const ease = 1 - Math.pow(1 - progress, 4);
+                        el.textContent = Math.floor(ease * target) + suffix;
+                        if (progress < 1) {
+                            requestAnimationFrame(update);
+                        } else {
+                            el.textContent = target + suffix;
+                        }
+                    }
+                    requestAnimationFrame(update);
+                });
+            }
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    animateCounters();
+                }
+            }, { threshold: 0.25 });
+            counterObserver.observe(milestonesSection);
+
+            /* 5. Quote Modal Interactions */
+            const quoteModal = document.getElementById('quote-modal');
+            const quoteForm = document.getElementById('quote-form');
+            const quoteSuccess = document.getElementById('quote-success');
+
+            function openQuoteModal() {
+                quoteModal.classList.remove('hidden');
+                quoteModal.classList.add('flex');
+            }
+            function closeQuoteModal() {
+                quoteModal.classList.add('hidden');
+                quoteModal.classList.remove('flex');
+            }
+
+            document.getElementById('nav-quote-btn').addEventListener('click', openQuoteModal);
+            document.getElementById('mobile-quote-btn').addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                openQuoteModal();
+            });
+            document.getElementById('close-quote-modal').addEventListener('click', closeQuoteModal);
+            quoteModal.addEventListener('click', (e) => {
+                if (e.target === quoteModal) closeQuoteModal();
+            });
+
+            quoteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                quoteSuccess.classList.remove('hidden');
+                quoteForm.reset();
+                setTimeout(() => {
+                    quoteSuccess.classList.add('hidden');
+                    closeQuoteModal();
+                }, 2200);
+            });
+        });
+    </script>
+</body>
+
+</html>
